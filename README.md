@@ -2,7 +2,9 @@
 
 **J. R. Landers**
 
-How far can one computational operation carry information? These manuscripts use a geometric price for tensor transformations to study communication, time and the propagation of waves.
+**[Visit the research website ↗](https://jonland82.github.io/tensor-geometry-and-computation/)** · [Explore the interactive wavefront](https://jonland82.github.io/tensor-geometry-and-computation/#latest)
+
+How far can one computational operation carry information? Building on [OpenAI’s work on Euclidean geometry in the asymptotic spectrum of tensors](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf), these manuscripts use a geometric price for tensor transformations to study communication, time and the propagation of waves.
 
 ## Can tensor geometry determine the speed of light?
 
