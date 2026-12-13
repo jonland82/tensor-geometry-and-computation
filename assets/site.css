@@ -11,7 +11,7 @@
 html {scroll-behavior:smooth;scroll-padding-top:16px}
 body {margin:0;background:var(--bg);font:16px/1.7 'Segoe UI',Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
 ::selection {background:#dbbd91;color:#080a0f}
-.wrap {width:min(1180px,86%);margin-inline:auto}
+.wrap {width:min(89%,clamp(800px,73.1%,1004px));margin-inline:auto}
 a {color:inherit;text-decoration:none;transition:color .2s}
 a:hover {color:var(--gold)}
 :focus-visible {outline:2px solid var(--gold);outline-offset:6px}
@@ -36,7 +36,7 @@ nav {gap:clamp(22px,3vw,52px);color:#c0c6cf}
 .eyebrow {margin:0 0 26px;display:flex;align-items:center;gap:15px}
 .eyebrow:before {content:"";height:1px;width:39px;background:currentColor}
 h1,h2,h3,.roman {font-family:Georgia,'Times New Roman',serif;font-weight:400;margin:0;text-wrap:balance}
-h1 {font-size:clamp(58px,6.45vw,96px);line-height:1.03;letter-spacing:-.044em;word-spacing:.035em}
+h1 {font-size:clamp(50px,5.5vw,82px);line-height:1.03;letter-spacing:-.044em;word-spacing:.035em}
 h1 em {color:var(--gold);font-weight:400}
 p {margin:0 0 18px;color:var(--muted)}
 .lede {max-width:485px;font-size:clamp(17px,1.35vw,20px);line-height:1.58;margin:28px 0 36px;color:#c2c7d0}
@@ -45,8 +45,8 @@ p {margin:0 0 18px;color:var(--muted)}
 .button:hover {background:#ffe4b8;box-shadow:0 0 26px #ecc88729}
 .section {border-top:1px solid var(--line);padding:94px 0}
 .feature,.experiments {display:grid;grid-template-columns:1.07fr 1fr;gap:9%;align-items:center}
-h2 {font-size:clamp(44px,4.2vw,64px);line-height:1.09;letter-spacing:-.035em;margin-bottom:26px}
-h3,.roman {font-size:clamp(26px,2.1vw,35px);line-height:1.23;letter-spacing:-.018em}
+h2 {font-size:clamp(38px,3.55vw,54px);line-height:1.09;letter-spacing:-.035em;margin-bottom:26px}
+h3,.roman {font-size:clamp(23px,1.8vw,30px);line-height:1.23;letter-spacing:-.018em}
 .formula {color:var(--gold);font-size:clamp(19px,1.6vw,24px);margin:30px 0 22px}
 .note,figcaption {font-size:14px}
 .textlink,.links a {color:var(--gold);font-size:15px}
@@ -79,7 +79,6 @@ footer {padding:38px 0;border-top:1px solid var(--line)}
  .cosmos {background-size:100% 100%,100% 100%,1650px auto;mask-image:linear-gradient(90deg,transparent,black calc(50% - 620px),black calc(50% + 620px),transparent)}
 }
 @media (max-width:1050px) {
- .wrap {width:89%}
  .cosmos {background-position:center,center,42% 50%}
  .lede {max-width:45%}
  .feature,.experiments {gap:5%}
@@ -110,14 +109,14 @@ footer {padding:38px 0;border-top:1px solid var(--line)}
  header {height:68px}
  .hero {padding:clamp(245px,70vw,340px) 0 62px}
  .cosmos {inset:-68px 0 auto;height:clamp(360px,99vw,490px);background:linear-gradient(0deg,var(--bg) 0%,transparent 31%,transparent 76%,#06080cde),url(eclipse.webp) 87% 50%/auto 100% no-repeat}
- h1 {font-size:clamp(36px,11vw,68px)}
+ h1 {font-size:clamp(32px,9.5vw,58px)}
  .eyebrow {font-size:10px;margin:0 0 18px}
  .lede {max-width:100%;margin:22px 0 26px}
  .actions {flex-wrap:wrap;gap:18px}
  .actions a {gap:6px;font-size:13px}
  .actions .button {gap:8px;padding:12px}
  .section {padding:54px 0}
- h2 {font-size:clamp(35px,9.2vw,52px)}
+ h2 {font-size:clamp(30px,7.9vw,44px)}
  .legend {gap:16px;font-size:12px}
  figure {padding:20px 16px}
  .fighead {font-size:10px}
