@@ -1,0 +1,229 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Can Computational Constraints Give Rise to a Universal Speed Limit?},pdfauthor={J. R. Landers}}
+\newtheorem{theorem}{Theorem}
+
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\HH}{H_p}
+\newcommand{\cost}{K_p}
+\newcommand{\dist}{d_p}
+\newcommand{\R}{\mathbb R}
+
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Can Computational Constraints Give Rise\\[3pt] to a Universal Speed Limit?\par}
+\vspace{8pt}
+{\large J. R. Landers}\par
+\vspace{3pt}
+December 13, 2026
+\end{center}
+
+\noindent
+Suppose a gate exchanges the contents of two registers a mile apart. It preserves every bit, and a second exchange restores the input. If the registers initially hold independent bits, they still do after the exchange. What quantity could tell us that a signal has crossed a mile?
+
+Leave a record of each bit at its starting point. After the exchange, each record agrees with a register a mile away. The gate has created two long-distance correlations. This simple experiment suggests a way to measure the reach of a computation without first specifying how far a gate may reach.
+
+In the companion note~\cite{first} we assumed a signal speed and bounded the time required to compute a function. Here we reverse the question. We prove that a bound on the geometric price of a gate, tested with local records, bounds the distance across which it can change a truth table entry. A lower bound on the time per update then yields a finite propagation cone. We show when its boundary is attainable and ask what extra symmetry would make it the same for moving observers.
+
+The distinction matters. A computer can have a maximum signal speed relative to its hardware. A universal speed must survive a change of inertial frame. We treat these as separate mathematical claims.
+
+\section{What conservation alone permits}
+
+Place a finite set of sites $P$ at points $p_s\in\R^d$ and write $\dist(u,v)=\|p_u-p_v\|_2$. Use finite-dimensional real vector spaces, one per site, with all registers at the same site grouped together. A string $x$ labels a basis vector $e_x$. A Boolean circuit acts linearly on these vectors by extending its action on individual strings. The sum of two basis vectors will let us test two rows of a truth table in a single calculation.
+
+Fix a compatible Euclidean tensor price $\HH$ as in OpenAI~\cite[Thm.~1.1]{geometry}. We use the following properties on nonzero tensors. If $U\preceq T$ means that separate linear maps at the sites take $T$ to $U$, then
+\begin{align}
+ U\preceq T &\ \Longrightarrow\ \HH(U)\le\HH(T),\label{mono}\\
+ \HH(T\otimes R)&=\HH(T)+\HH(R),\label{add}\\
+ \HH\left(\sum_{j=0}^{q-1}e_j^{(u)}\otimes e_j^{(v)}\right)
+ &=\dist(u,v)\log_2 q.\label{wire}
+\end{align}
+In \eqref{wire}, the two sites share one label with $q$ possible values. We call this tensor $\Delta_{uv}(q)$. A product over sites has price zero, since it can be converted locally to and from the scalar $1$, and \eqref{add} gives $\HH(1)=0$. We use numerical values in metres, seconds and bits throughout. In particular, the price in bit-metres of a binary wire equals its length in metres.
+
+\begin{theorem}[Time rescaling]\label{time}
+The price laws and conservation under reversible local maps imply no finite upper bound on the speed of a nontrivial signal.
+\end{theorem}
+\begin{proof}
+A local map with a local inverse preserves $\HH$ by applying \eqref{mono} in both directions. Neither inequality involves duration. Assume at least one transmission is allowed. Take an implementation sending one bit a distance $L>0$ in time $t>0$. Multiply every event time, measured from the start, by $\alpha>0$. The order of events, tensors, prices and local inverses are unchanged. The signal speed becomes $L/(\alpha t)$, which is unbounded as $\alpha$ decreases to zero. This family of schedules satisfies the same untimed laws.
+\end{proof}
+
+We therefore need an assumption about time. Before choosing one, we need a quantity that can detect the exchange in the opening paragraph.
+
+\section{Reading a gate through local records}
+
+Let $F$ be a deterministic gate on a finite collection of registers. At site $s$ let $X_s$ be its finite input alphabet, and put $X=\prod_{s\in P}X_s$. Write $F_s(x)$ for the output at $s$. An empty register has a one-element alphabet. The corresponding linear map is $A_F e_x=e_{F(x)}$, where $e_x=\bigotimes_s e_{x_s}$.
+
+At each site introduce a record register $R_s$ that the gate leaves alone. For the collection $R$ of these registers, write $I_R$ for the identity map. Define the price of the gate by
+\begin{equation}
+ \cost(F)=\sup_{R,T}
+ \bigl\{\HH((I_R\otimes A_F)T)-\HH(T)\bigr\}.
+ \label{cost}
+\end{equation}
+The supremum ranges over finite local records and joint tensors $T$ for which the input and output are nonzero. The input may already contain correlations. The subtraction charges only the increase in price.
+
+There is a single test that attains this supremum. Give every input register a local duplicate, and denote the resulting output tensor by
+\[
+ J_F=\sum_{x\in X}e_x^{R}\otimes e_{F(x)}.
+\]
+The register $R_s$ stays at $s$ even when the gate moves its input elsewhere. This is the usual representation of a linear map as a tensor with its input indices exposed.
+
+\begin{theorem}[Price and influence]\label{influence}
+For every deterministic gate, $\cost(F)=\HH(J_F)$. If two inputs differing only at $u$ give different outputs at $v$, then
+\begin{equation}
+ \boxed{\dist(u,v)\le\cost(F).}\label{reach}
+\end{equation}
+The left side of \eqref{reach} is the price of sharing one bit across the separation.
+\end{theorem}
+
+\begin{proof}
+The input to the duplicate test factors over sites:
+\[
+ \sum_{x\in X} e_x^R\otimes e_x
+ =\bigotimes_{s\in P}\left(\sum_{a\in X_s}e_a^{R_s}\otimes e_a^{(s)}\right).
+\]
+It has price zero. Its image is $J_F$, proving $\cost(F)\ge\HH(J_F)$.
+
+For the opposite inequality, take an arbitrary test $T$ and an independent copy of $J_F$ with fresh records. At each site pair the input index of $T$ with the fresh record index by the linear functional $e_a\otimes e_b\mapsto\mathbf 1_{\{a=b\}}$, where the indicator is one for matching labels and zero otherwise. This leaves the original records untouched. For each input $x$ the pairing retains precisely the term with output $F(x)$. Hence
+\[
+ (I_R\otimes A_F)T\preceq T\otimes J_F,
+ \qquad
+ \HH((I_R\otimes A_F)T)\le\HH(T)+\HH(J_F).
+\]
+Taking the supremum proves equality.
+
+For the distance bound take $u\ne v$ and two witnessing inputs $x^0,x^1$. In $J_F$ fix the records away from $u$ to their common values by coordinate projections. At $u$ map the two remaining input labels to $e_0,e_1$ and all others to zero. At $v$ map the distinct output labels to $e_0,e_1$ in the same order. Discard all unused outputs by sending every basis vector to $1$. These are local linear maps. The result is precisely
+\[
+ e_0^{(u)}\otimes e_0^{(v)}+e_1^{(u)}\otimes e_1^{(v)}
+ =\Delta_{uv}(2).
+\]
+Equations \eqref{mono} and \eqref{wire} give \eqref{reach}. For $u=v$ the bound follows from nonnegativity, since any nonzero tensor restricts to a nonzero scalar.
+\end{proof}
+
+\subsection*{Why the records matter}
+
+On two sites a distance $L$ apart, the swap $F(a,b)=(b,a)$ of two bits preserves the price of every input without records. Indeed, any two-site tensor is a matrix of rank $r$ and is equivalent under local changes of basis and removal of zero rows and columns to $\Delta_{uv}(r)$. Transposition preserves $r$. Its price therefore stays $L\log_2 r$.
+
+With the records included, $J_F$ factors into two binary wires in opposite directions. By \eqref{add}, $\cost(F)=2L$. For the simpler gate $a\mapsto(a,a)$ with one output at each site, the sender's record and retained bit have the same label. Locally duplicating or removing that label converts $J_F$ to and from one binary wire, so $\cost(F)=L$. The distance bound is sharp.
+
+\section{From a price budget to a clock}
+
+Assume that every elementary gate has $\cost(F)\le E$ for a fixed finite budget $E>0$. This limits the increase in price even when a gate acts on part of a larger state. It makes no reference to a prescribed neighbourhood. By Theorem~\ref{influence}, an output of one gate can depend only on inputs within radius
+\[
+ r=\frac{E}{1\ \mathrm{bit}}.
+\]
+This is a bound on each elementary gate, independent of the number of other gates in use.
+
+Updates proceed in rounds. A gate reads registers at the start of a round and makes its outputs available at the end. Each round lasts at least $\delta>0$ seconds. Registers may wait in place. Parallel gates act on disjoint registers, and every exchange between sites occurs through a gate. The schedule is fixed independently of the input.
+
+\begin{theorem}[Propagation and total cost]\label{prop}
+Put $v_0=r/\delta$. Suppose $N$ rounds finish in time $t$. If changing an initial input at $u$ can change the final output at $v$, then
+\begin{equation}
+ \dist(u,v)\le Nr\le v_0t.\label{cone}
+\end{equation}
+If at most $M\ge1$ gates of positive price run per round, then every test with nonzero final output satisfies
+\begin{equation}
+ \Delta H:=\HH(T_{\rm out})-\HH(T_{\rm in})
+ \le NME\le \frac{ME}{\delta}\,t .\label{throughput}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Compare the two runs. A changed output must have a changed input on which its gate depends. To see this, replace the differing input registers one at a time. At some replacement the output changes. Trace such a register backwards in every round until reaching the only initial difference. Each step has length at most $r$ by Theorem~\ref{influence}. Waiting contributes zero. The triangle inequality and $N\delta\le t$ prove \eqref{cone}.
+
+For \eqref{throughput}, order the disjoint gates within each round arbitrarily. Treat all registers outside the current gate as records in \eqref{cost}. Each price increase is at most the price of that gate. Summing telescopes, and at most $NM$ terms have positive upper bounds.
+\end{proof}
+
+\paragraph{What parallelism buys.}
+An output at $v$ is constant on truth table rows that agree on all inputs within $v_0t$ of $v$. This recovers the deadline restriction of~\cite{first} without assuming a signal speed. For a clean copy of $n$ bits over distance $L$, apply the map to the sum of all input strings with a blank receiver. The input is a product and the output is $\Delta_{uv}(2^n)$, of price $nL$. Thus
+\[
+ t\ge\max\left\{\frac{L}{v_0},\frac{nL\delta}{ME}\right\}.
+\]
+More parallel gates can reduce the second term. No number of them changes the first. The bound counts geometric price per gate. Exchanging two bits already costs twice as much as copying one across the same link.
+
+There is a useful asymmetry here. A price budget implies a range bound, but a range bound alone permits a gate that copies an arbitrarily large register over a fixed distance $L>0$. Such a gate has price $nL$ by the duplicate test. Splitting it into $n$ parallel binary gates respects a budget of $L$ per gate while retaining the same range. Thus the granularity of the allowed gates matters for \eqref{throughput}.
+
+\section{Which speed can an observer measure?}
+
+The budget gives a ceiling. To see whether a signal can reach it, consider an ideal homogeneous system in which a binary copy can be relayed by any displacement in a bounded set $S\subset\R^d$ in exactly one round of duration $\delta$. Include $0$ for waiting. Assume these moves can be repeated from every reached site and exhaust the permitted steps of a dependency path. Each finite experiment uses only finitely many sites. By Theorem~\ref{influence}, $\|s\|_2\le r$ for $s\in S$.
+
+For a unit vector $w$, define the maximum projected speed by
+\[
+ V(w)=\sup_{N\ge1,\ s_1,\ldots,s_N\in S}
+ \frac{\langle w,s_1+\cdots+s_N\rangle}{N\delta},
+\]
+where $\langle\cdot,\cdot\rangle$ denotes the Euclidean inner product.
+
+\begin{theorem}[Attainable velocities]\label{velocities}
+The closure of all average relay velocities is $\delta^{-1}\overline{\mathrm{conv}}(S)$, the closed convex hull of the allowed steps divided by the round duration. In particular,
+\[
+ V(w)=\frac{1}{\delta}\sup_{s\in S}\langle w,s\rangle\le v_0 .
+\]
+\end{theorem}
+\begin{proof}
+An average of $N$ steps is a convex combination with rational coefficients. Conversely, choose a common denominator $N$ for any finite rational convex combination and use step $s_i$ exactly $n_i$ times when its weight is $n_i/N$. Repetition is allowed by hypothesis. Approximating arbitrary convex weights by rational weights and taking closures proves the first claim. A linear functional on a convex combination is at most its supremum on the original set. Single steps give the reverse inequality.
+\end{proof}
+
+For instance, let $S$ contain only waiting and the four steps $(\pm r,0),(0,\pm r)$ in a plane. The possible average velocities fill a diamond after closure. Along an axis the speed is $v_0$ and along the diagonal it is $v_0/\sqrt 2$. The very same price budget permits an isotropic system if steps of length $r$ are available in all directions. A scalar budget alone determines neither the shape of the propagation region nor the speed attained in each direction.
+
+\section{What would make the limit universal?}
+
+Even an isotropic relay system can have a preferred rest frame. In one dimension let its limiting speeds be $\pm V$, with $0<V<\infty$. Under the Galilean change $x'=x-ut$, $t'=t$, the limiting velocities are $V-u$ and $-V-u$. The same physical relays satisfy every price and timing assumption in their rest frame. Those assumptions therefore cannot make $V$ invariant.
+
+To state a stronger hypothesis, work in one space dimension with identical units, coincident origins and aligned axes. Consider \emph{all} admissible devices, including moving ones. In each frame let the macroscopic cone be the closed conical hull of their possible signalling displacements $(t,x)$, including waiting. This means taking nonnegative linear combinations and limits. Suppose the family is symmetric under spatial reflection and has a finite positive supremum $V$ of $|x|/t$ for $t>0$ in a reference frame. Then its cone is
+\[
+ \mathcal C_V=\{(t,x):t\ge0,\ |x|\le Vt\}.
+\]
+Indeed, all displacements lie within these lines, and normalized displacements approach $(1,V)$ and $(1,-V)$. Convex combinations fill the interval between them. For a family of stationary networks, Theorem~\ref{prop} supplies finiteness if the same $E$ and $\delta$ work throughout. Extending this conclusion to moving devices is an extra physical requirement.
+
+Assume now a relativity principle for signalling experiments. Every experiment feasible in one frame has a counterpart with the same coordinate displacements in the units of any other frame, and changes of coordinates describe the same physical signals in either frame. Thus the sets of possible displacements agree, and a linear coordinate change maps their closed conical hull onto itself. This is an assumption about the family of experiments, not about the visibility of a particular machine's clock ticks.
+
+\begin{theorem}[Conditional observer invariance]\label{boost}
+Under the signalling principle above, suppose a change of frame $B(u)$ is linear and preserves the orientation of space and time, so that it does not interchange the two future boundary rays. Its moving origin has $x=ut$ with $|u|<V$. Assume reciprocity $B(-u)=B(u)^{-1}$ and reflection symmetry $B(-u)=P B(u)P$, where $P(t,x)=(t,-x)$. Then
+\[
+ \boxed{ x'=\gamma(x-ut),\qquad
+ t'=\gamma\left(t-\frac{ux}{V^2}\right),\qquad
+ \gamma=(1-u^2/V^2)^{-1/2}. }
+\]
+\end{theorem}
+
+\begin{proof}
+Use coordinates $z_+=Vt+x$ and $z_-=Vt-x$. The cone becomes the nonnegative quadrant. Its two axes are the boundary rays, so linearity and ray preservation give
+\[
+ z'_+=a z_+,\qquad z'_-=b z_-,\qquad a,b>0.
+\]
+Reflection exchanges the two coordinates. Reciprocity and reflection therefore imply $(b,a)=(1/a,1/b)$, or $ab=1$. At the moving origin $x'=0$, so $a(V+u)=b(V-u)$. Together these equations give
+\[
+ a=\sqrt{\frac{V-u}{V+u}},\qquad b=\frac1a .
+\]
+Adding and subtracting the transformed coordinates yields the stated formulas. In particular $V^2t'^2-x'^2=z'_+z'_-=z_+z_-=V^2t^2-x^2$.
+\end{proof}
+
+One can now check the invariance directly. A signal with velocity $w=x/t$ has velocity
+\[
+ w'=\frac{w-u}{1-uw/V^2}.
+\]
+For $w=V$ and $w=-V$ this gives $w'=V$ and $w'=-V$, respectively. Slower signals generally change velocity. The argument specializes the classical symmetry approach to Lorentz kinematics~\cite{relativity} to the boundary of feasible signalling experiments.
+
+\paragraph{A diagnostic for a preferred frame.}
+Suppose an experimenter identifies a particular relay medium in which pulses of equal range move at the same speed in both directions. A moving observer can see unequal speeds for those same pulses. That observation alone does not refute the signalling principle. One must compare the fastest signals available across \emph{all} admissible experiments. Conversely, if the medium furnishes the only possible signals and the Galilean transformation applies, the two observers obtain different cones. This is why a bound on the gates of one machine cannot settle a question about every observer.
+
+\paragraph{Where light enters.}
+If a physical model realizes this symmetry and vacuum light signals attain the boundary, then $c=V$. If, in addition, the relay bound is sharp in every direction, then $V=r/\delta$. These are two independent identifications. Neither a law for electromagnetic waves nor a numerical value for $r/\delta$ follows from the price axioms.
+
+The exchange that opened this note illustrates exactly how far the computational argument goes. A local record turns the ability to signal into a measurable tensor price. A budget bounds the reach of one operation, and a clock turns that reach into a speed. To go further one must explain why observers moving relative to the hardware would recover the same set of possible signals.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{first} J. R. Landers, \emph{What Does a Reversible Computation Conserve?}
+Extended manuscript, December 13, 2026.
+\bibitem{geometry} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}},
+preprint, November 24, 2026, Theorem 1.1.
+\bibitem{relativity} A. Pelissetto and M. Testa,
+\href{https://doi.org/10.1119/1.4901453}{\emph{Getting the Lorentz transformations without requiring an invariant speed}},
+American Journal of Physics \textbf{83} (2015), 338--340.
+\end{thebibliography}
+\end{document}

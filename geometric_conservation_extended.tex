@@ -1,0 +1,288 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={What Does a Reversible Computation Conserve?},pdfauthor={J. R. Landers}}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{corollary}{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\wire}{\Delta}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\loc}{\preceq}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\linespread{1.06}
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries What Does a Reversible Computation Conserve?\par}
+\vspace{6pt}
+{\large J. R. Landers}\par
+\vspace{3pt}
+December 13, 2026
+\end{center}
+
+\noindent
+The gate $(a,b)\mapsto(a,a\oplus b)$ copies a bit into a blank register. Apply the gate again and the copy disappears. Now put the two registers a mile apart. The truth table is unchanged, but the receiver must wait for the bit. What does reversibility conserve? What must cross the mile, and how soon can the receiver know the answer?
+
+We start with Bennett's reversible simulation and count its gates. Using the Euclidean tensor price of OpenAI~\cite{geometry}, we then prove exact conservation under reversible operations within fixed sites and bound the communication needed to change the price. Finally, we give the wires a travel time. A deadline groups truth table rows that the receiver cannot yet distinguish. A separate bound measures how much information can be in transit during the computation.
+
+The distinction is visible in two tasks. A sender holds $n$ bits. A distant receiver wants either their parity or a copy of the entire string. Both answers depend on every bit. We show why one transmission suffices for parity while copying can require several successive trips across the same distance.
+
+\section{Reversibility without geometry}
+
+Let $f:\bits^n\to\bits^m$ be computed by an acyclic circuit with $C$ single-output gates. Each gate computes a Boolean function of at most $k$ input bits or earlier gate outputs, where $k\ge 1$ is fixed. Wires may be read repeatedly. Write $\oplus$ for addition modulo two, applied coordinatewise to strings, and $0^r$ for the string of $r$ zeros. Count one operation for a reversible update
+\[
+ (z,a)\longmapsto (z,a\oplus g(z)),
+\]
+where $z$ consists of at most $k$ control bits, $a$ is a separate target bit and $g$ is an allowed gate function or the identity on one bit. We ignore the locations of the bits for now.
+
+\begin{theorem}[Clean reversible simulation]
+There is a reversible circuit with at most $2C+m$ updates and $C$ work bits that, for all $x\in\bits^n$ and $y\in\bits^m$, implements
+\[
+ (x,y,0^C)\longmapsto (x,y\oplus f(x),0^C).
+\]
+\end{theorem}
+
+\begin{proof}
+Order the gates so that each gate follows its predecessors. Give gate $i$ a fresh work bit $a_i$ and let $z_i$ denote its input bits. Apply the update $a_i\gets a_i\oplus g_i(z_i)$. Since $a_i$ starts at zero, induction on $i$ shows that it holds the value of the corresponding gate. Each update is its own inverse because $b\oplus b=0$ for every bit $b$.
+
+After $C$ updates every designated output is available in an input or work bit. Add each into its corresponding bit of $y$ using one update. None of these $m$ updates changes a control used in the forward computation. Undo the first $C$ updates in reverse order. At each step the controls have their original forward values, so the target returns to zero. The cost is $C+m+C$.
+\end{proof}
+
+Taking $y=0^m$ gives the desired output while retaining $x$. Retaining the input allows the construction to work even when $f$ is many-to-one. This is the compute, copy and uncompute argument of Bennett~\cite{bennett} in the stated gate model. We will follow the copying step as we put the registers in space and then impose a deadline.
+
+\section{A conserved quantity at fixed sites}
+
+Fix a field $\F$ and a finite set $P$ of sites. Place each site $s$ at $p_s\in\mathbb R^d$, with $d\ge 1$, and write $p=(p_s)_{s\in P}$. At each site group its registers into one finite-dimensional vector space $V_s$ over $\F$. A joint state is a nonzero tensor
+\[
+ T\in\bigotimes_{s\in P}V_s .
+\]
+For a classical register we use the vector space with basis vectors $e_x$ indexed by its possible strings $x$. A reversible Boolean gate permutes these vectors and extends linearly to their span. Thus a sum of basis vectors can test a circuit on several inputs at once. Its coefficients need no probabilistic interpretation.
+
+Write $U\loc T$ if $U=(\bigotimes_{s\in P}A_s)T$ for linear maps $A_s:V_s\to V'_s$ acting separately at each site. This relation is called \emph{local restriction}. For tensors $T$ and $R$ on the same sites, the tensor product $T\otimes R$ groups the two factors at each site together. An unused site carries a one-dimensional factor.
+
+We use the Euclidean price theorem of OpenAI~\cite[Theorem 1.1]{geometry} as an input. Fix one compatible system of prices $H_p$ throughout. We use \emph{energy} as shorthand for this mathematical price, measured in bits times distance. The spectral properties give
+\begin{align}
+ U\loc T &\implies H_p(U)\le H_p(T), \label{mono}\\
+ H_p(T\otimes R)&=H_p(T)+H_p(R). \label{add}
+\end{align}
+For two distinct sites $u,v$ and a positive integer $q$, define a wire by
+\[
+ \wire_{uv}(q)=\sum_{j=0}^{q-1}e_j^{(u)}\otimes e_j^{(v)},
+ \qquad
+ H_p(\wire_{uv}(q))=\|p_u-p_v\|_2\log_2 q.
+ \tag{3}\label{norm}
+\]
+Here the $e_j$ are standard basis vectors of $\F^q$ and $\|\cdot\|_2$ is Euclidean length. A nonzero product of local vectors has price zero, since it restricts to and from the scalar $1$, whose price vanishes by \eqref{add}.
+
+\begin{theorem}[Local conservation]
+Let $\Psi_0,\ldots,\Psi_N$ be the complete states of a computation at fixed sites. If every transition and its inverse are local restrictions, then
+\[
+ H_p(\Psi_t)=H_p(\Psi_0)\qquad(0\le t\le N).
+\]
+\end{theorem}
+
+\begin{proof}
+Apply \eqref{mono} first to $\Psi_{t+1}\loc\Psi_t$ and then to $\Psi_t\loc\Psi_{t+1}$. This gives
+\[
+ H_p(\Psi_{t+1})\le H_p(\Psi_t)\le H_p(\Psi_{t+1}).
+\]
+Equality at each step proves the claim by induction.
+\end{proof}
+
+For a conservation equation with separate terms, suppose that at both endpoints $t\in\{0,N\}$ the state factors as $\Psi_t=S_t\otimes B_t\otimes G_t$, where $S$ is the observed system, $B$ a resource reservoir and $G$ the environment. Write $\delta H(X)=H_p(X_N)-H_p(X_0)$. By Theorem 2 and \eqref{add},
+\[
+ \delta H(S)+\delta H(B)+\delta H(G)=0.
+\]
+With $W=-\delta H(B)$ and $Q=\delta H(G)$ this becomes $\delta H(S)=W-Q$. Each term is evaluated on a specified tensor. If the endpoint factors are correlated, this decomposition need not exist. The joint price remains conserved under the theorem's hypotheses.
+
+\subsection*{The copying gate}
+
+Place two bits at sites $u,v$ a distance $L>0$ apart. The controlled addition $D$ acts by $D(e_a\otimes e_b)=e_a\otimes e_{a\oplus b}$ for $a,b\in\bits$. Although $D^2=I$, where $I$ is the identity, it sends
+\[
+ \underbrace{(e_0+e_1)\otimes e_0}_{H_p=0}
+ \ \xrightarrow{\ D\ }\
+ \underbrace{e_0\otimes e_0+e_1\otimes e_1}_{H_p=L}.
+\]
+The output is exactly $\wire_{uv}(2)$. A product of local maps sends a product vector to a product vector or zero, so $D$ cannot be such a product. Logical reversibility alone does not conserve the price. Testing a single fixed input would miss the obstruction, since every basis input and its output have price zero.
+
+\section{The cost of changing the price}
+
+Consider an exact tensor network $A$ with input $T_{\rm in}$ and nonzero output $T_{\rm out}$. Its internal wires form a finite list $E$, with repeated uses counted separately. Wire $e$ joins sites $u_e,v_e$, has dimension $q_e\ge 1$ and length $\ell_e=\|p_{u_e}-p_{v_e}\|_2$. Absorb wires internal to a single site into its local map. Define
+\[
+ \mathcal W_p(A)=\sum_{e\in E}\ell_e\log_2 q_e .
+\]
+This counts the capacity of each wire weighted by its length. In particular a binary wire contributes precisely its length.
+
+\begin{theorem}[Geometric communication bound]
+For every placement $p$ of the network,
+\[
+ \boxed{H_p(T_{\rm out})-H_p(T_{\rm in})\le \mathcal W_p(A).}
+\]
+\end{theorem}
+
+\begin{proof}
+Cut each internal wire and supply its endpoints with the two factors of $\wire_{u_ev_e}(q_e)$. Their product over all wires is the resource tensor
+\[
+ R_A=\bigotimes_{e\in E}\wire_{u_ev_e}(q_e).
+\]
+To see why this recovers the network, let $j_e$ range from $0$ to $q_e-1$. Expanding the product gives one term for every tuple $(j_e)_{e\in E}$, with the same $j_e$ at both ends of wire $e$. At each site $s$, evaluate the local tensors on these incident basis vectors and on the local input. This defines a linear map $M_s$ on their grouped tensor product. Summing over the tuples performs exactly the original contractions. Hence
+\[
+ T_{\rm out}=\Bigl(\bigotimes_{s\in P}M_s\Bigr)(T_{\rm in}\otimes R_A).
+\]
+By \eqref{mono}, \eqref{add} and \eqref{norm}, in that order,
+\begin{align*}
+ H_p(T_{\rm out})
+ &\le H_p(T_{\rm in}\otimes R_A)\\
+ &= H_p(T_{\rm in})+\sum_{e\in E} H_p(\wire_{u_ev_e}(q_e))\\
+ &= H_p(T_{\rm in})+\mathcal W_p(A).
+\end{align*}
+Subtracting the input price proves the bound.
+\end{proof}
+
+\begin{corollary}[From wires to operations]
+Fix a computation model with a common set of sites, fixed input and output tensors, and a nonempty family $\mathcal P$ of test placements. Suppose every implementation with $C$ charged operations admits a network with at most $bC$ intersite wires, each of dimension at most $q$. For each $p\in\mathcal P$ assume their lengths are at most $L(p)$ uniformly over implementations, where $b\ge1$, $q\ge2$ and $L(p)>0$. The minimum operation count $C_{\min}$ satisfies
+\[
+ C_{\min}\ge
+ \sup_{p\in\mathcal P}
+ \frac{[H_p(T_{\rm out})-H_p(T_{\rm in})]_+}
+ {bL(p)\log_2 q},
+ \qquad [a]_+=\max\{a,0\}.
+\]
+\end{corollary}
+\begin{proof}
+Theorem 3 bounds the price increase by $bC L(p)\log_2 q$ for each implementation and each placement. Divide by the positive coefficient of $C$ and take the supremum. The resulting bound holds for every implementation, hence for the minimum.
+\end{proof}
+
+The uniformity condition matters. For instance, one may take $L(p)$ to be the longest permitted link in a fixed architecture. Optimizing the placement for one particular wiring diagram alone gives a bound for that diagram.
+
+\subsection*{An exact cost for copying a register}
+
+Let $n\ge1$. A sender holds $x\in\bits^n$ and a receiver at distance $L>0$ holds $0^n$. Require the map $(x,0^n)\mapsto(x,x)$ for every $x$, with all auxiliary registers initially and finally blank. Charge one operation per binary transmission and allow free local linear maps. Apply the linear extension of the required map to the sum of all valid basis inputs. It must send
+\[
+ \Bigl(\sum_{x\in\bits^n}e_x\Bigr)\otimes e_{0^n}
+ \ \longmapsto\
+ \sum_{x\in\bits^n}e_x\otimes e_x=\wire_{uv}(2^n).
+\]
+The input is a product and the output has price $nL$. With $C$ transmissions Theorem 3 gives $nL\le CL$, so $C\ge n$. Conversely, the sender can apply the local map $e_a\mapsto e_a\otimes e_a$ to each bit $a$ and send the second factor. This map is defined on basis vectors and extended linearly. The receiver takes the transmitted bits as its output. Thus $C_{\min}=n$.
+
+The count leaves open whether all $n$ bits can travel together or each must wait for the previous one to arrive. We now put a clock on the network.
+
+\section{Which rows can a receiver distinguish?}
+
+From now on $p$ is the physical placement of stationary sites in one inertial frame in flat spacetime. We assume the relativistic speed limit $c$ for signals~\cite{cone}. In applying Theorem 3 to travel times we must use actual distances, even though the algebraic theorem permits other placements.
+
+Consider a deterministic circuit with a finite acyclic schedule of local operations and directed transmissions. The schedule is fixed independently of the inputs. All communication is represented by wires, and an operation may use a message only after it arrives. Local operations may take zero time. At time zero, each bit $x_i$ becomes available only at its source $s_i$. All $2^n$ input strings are possible, with no prior information about them elsewhere.
+
+Let $o$ be the receiving site. For a deadline $t\ge0$ define
+\[
+ d_i=\|p_{s_i}-p_o\|_2,\qquad
+ I(t)=\{i:d_i\le ct\},\qquad k(t)=|I(t)|.
+\]
+The input events indexed by $I(t)$ lie on or inside the past light cone of the output event. An actual circuit may have access to fewer inputs.
+
+\begin{theorem}[Truth tables under a deadline]
+If a Boolean output $f(x)$ is available at $o$ by time $t$, then
+\[
+ x|_{I(t)}=x'|_{I(t)}\quad\Longrightarrow\quad f(x)=f(x').
+\]
+Consequently the number of realizable Boolean functions of $n$ bits by that deadline is at most $2^{2^{k(t)}}$.
+\end{theorem}
+\begin{proof}
+A change in an input can affect the output only along a directed path. This follows by induction through the circuit, since any gate whose arguments agree in two runs gives the same result in both. A path from $s_i$ to $o$ has total length at least $d_i$ by the triangle inequality. Its transmissions occur in sequence, so the path takes at least $d_i/c$. Thus changing a bit outside $I(t)$ cannot affect the answer. Change the differing bits one at a time to obtain the implication.
+
+Here $x|_{I(t)}$ denotes the string restricted to the indicated coordinates. Its $2^{k(t)}$ possible values partition the truth table into classes. An allowable output must be constant on each class, giving at most two choices per class and hence the stated count.
+\end{proof}
+
+For instance, let $x_1$ be local and $x_2$ be a distance $L$ away. Before $L/c$, any candidate output has the form in the last column, with $a,b\in\bits$.
+\begin{center}
+\begin{tabular}{cc|cc}
+$x_1$ & $x_2$ & Required $x_1\oplus x_2$ & Output before $L/c$\\ \hline
+0 & 0 & 0 & $a$\\
+0 & 1 & 1 & $a$\\
+1 & 0 & 1 & $b$\\
+1 & 1 & 0 & $b$
+\end{tabular}
+\end{center}
+Every choice of $a,b$ fails on exactly two rows. With uniform inputs, even the best early answer has error probability $1/2$. At time $L/c$ a direct light-speed signal and instantaneous local addition suffice to answer all four rows correctly.
+
+For a possibly vector-valued output $f$ at $o$, call input $i$ \emph{essential} if two strings differing only at $i$ give different outputs. Let $D(f)$ be the set of essential indices and put $R_f=\max_{i\in D(f)}d_i$, with $R_f=0$ for a constant output. Applying the argument to each output bit gives a completion time of at least $R_f/c$.
+
+\section{How much can cross the distance in time?}
+
+For a circuit finishing by time $\tau$, take the linear extension of its action on basis inputs as in the copying example. Choose a nonzero test input tensor $T_{\rm in}$ with nonzero result $T_{\rm out}$, and set
+\[
+ \Delta H=H_p(T_{\rm out})-H_p(T_{\rm in}).
+\]
+The test includes the required output at $o$ and any retained registers at their own sites. An unneeded classical register may be discarded locally by the linear map sending every basis vector to the scalar $1$.
+
+Let transmission $e$ leave at time $a_e$ and arrive at $b_e$, with $0\le a_e<b_e\le\tau$. It carries one symbol from an alphabet of size $q_e$. Define
+\[
+ B(t)=\sum_{e\in E}\mathbf 1_{[a_e,b_e)}(t)\log_2 q_e .
+\]
+The indicator is one during transit and zero otherwise. Thus $B(t)$ measures the capacity in flight in bits. A bound on $B(t)$ differs from a transmission rate in bits per second.
+
+\begin{theorem}[Time required for a distributed output]
+If $B(t)\le B_{\max}$ for a fixed $B_{\max}>0$, every exact realization in this model satisfies
+\[
+ \boxed{\displaystyle
+ \tau\ \ge\ \frac1c\max\left\{R_f,\frac{[\Delta H]_+}{B_{\max}}\right\}.}
+\]
+\end{theorem}
+\begin{proof}
+Theorem 4 gives the first term. For the second, the physical length of each wire satisfies $\ell_e\le c(b_e-a_e)$. By Theorem 3,
+\begin{align*}
+ [\Delta H]_+
+ &\le \sum_{e\in E}\ell_e\log_2 q_e
+ \le c\sum_{e\in E}(b_e-a_e)\log_2 q_e\\
+ &=c\int_0^\tau B(t)\,dt
+ \le c B_{\max}\tau .
+\end{align*}
+The integral counts overlapping transmissions separately. Dividing by $cB_{\max}$ and taking the larger of the two bounds proves the claim.
+\end{proof}
+
+\par\penalty-300
+\subsection*{One trip or several?}
+
+Return to the two sites separated by $L$. Suppose the only link carries direct binary messages, with at most $m\ge1$ bits in flight at once, where $m$ is an integer. Allow instantaneous local gates and signals traveling at $c$.
+
+For parity, the sender computes $x_1\oplus\cdots\oplus x_n$ locally and sends one bit. Every input is essential, so the time $L/c$ is optimal. For a copy, the same causal argument gives $L/c$, but the register calculation in Section 3 gives $\Delta H=nL$. Theorem 5 now yields
+\[
+ \tau_{\rm copy}\ge\frac{L}{c}\max\{1,n/m\}.
+\]
+\par\penalty-600 Here we can sharpen the bound to an exact answer. Every direct transmission occupies a slot for at least $L/c$. Assign each departure to any free slot among $m$, releasing the slot at arrival. The occupancy bound guarantees that this is always possible. By time $\tau$ each slot has completed at most $\lfloor c\tau/L\rfloor$ trips. Since at least $n$ transmissions are necessary, $n\le m\lfloor c\tau/L\rfloor$. Sending batches of at most $m$ bits attains the resulting bound:
+\[
+ \boxed{\displaystyle
+ \tau_{\rm parity}=\frac{L}{c},\qquad
+ \tau_{\rm copy}=\left\lceil\frac{n}{m}\right\rceil\frac{L}{c}.}
+\]
+These are minimum times in the direct link model. With $n=8$ and $m=2$, parity takes one light travel time and copying takes four. Both tasks have the same farthest essential input. The extra delay comes from the amount that must cross the separation.
+
+\subsection*{What the constant means}
+
+There is an operational way to recover the speed limit within this model. Over all admissible circuits and test tensors with positive denominator, define
+\[
+ v_*=\sup\frac{[\Delta H]_+}{\int_0^\tau B(t)\,dt}.
+\]
+The numerator is measured in bit-metres and the denominator in bit-seconds. The integral bound in Theorem 5 gives $v_*\le c$. A single binary copy over distance $L$ has price gain $L$ and occupies one bit for $L/c$, so $v_*=c$ when such ideal transmissions are allowed. The same reasoning gives equality if their speeds approach $c$.
+
+The value of $c$ enters through the propagation law. The tensor axioms alone contain no clock. What they supply is a quantity whose change, per bit-second in transit, has a sharp upper bound. The gate we began with can undo its copy. It cannot make the distant copy available any earlier.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{bennett}
+C. H. Bennett, \emph{Logical reversibility of computation},
+IBM Journal of Research and Development \textbf{17} (1973), 525--532.
+\href{https://doi.org/10.1147/rd.176.0525}{doi:10.1147/rd.176.0525}.
+\bibitem{geometry}
+OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}},
+preprint, November 24, 2026, Theorem 1.1. \href{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{Manuscript and source}.
+\bibitem{cone}
+Max Planck Institute for Gravitational Physics,
+\href{https://www.einstein-online.info/en/explandict/light-cone/}{\emph{Light-cone}},
+Einstein Online, Dictionary.
+\end{thebibliography}
+\end{document}
