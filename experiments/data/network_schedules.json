@@ -1,0 +1,770 @@
+[
+  {
+    "network": "Direct link",
+    "packets": 1,
+    "min_rounds": 1,
+    "causal_cut_lower_bound": 1,
+    "shortest_path": 1,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Direct link",
+    "packets": 2,
+    "min_rounds": 2,
+    "causal_cut_lower_bound": 2,
+    "shortest_path": 1,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Direct link",
+    "packets": 3,
+    "min_rounds": 3,
+    "causal_cut_lower_bound": 3,
+    "shortest_path": 1,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Direct link",
+    "packets": 4,
+    "min_rounds": 4,
+    "causal_cut_lower_bound": 4,
+    "shortest_path": 1,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Direct link",
+    "packets": 5,
+    "min_rounds": 5,
+    "causal_cut_lower_bound": 5,
+    "shortest_path": 1,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Direct link",
+    "packets": 6,
+    "min_rounds": 6,
+    "causal_cut_lower_bound": 6,
+    "shortest_path": 1,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Direct link",
+    "packets": 7,
+    "min_rounds": 7,
+    "causal_cut_lower_bound": 7,
+    "shortest_path": 1,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Direct link",
+    "packets": 8,
+    "min_rounds": 8,
+    "causal_cut_lower_bound": 8,
+    "shortest_path": 1,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Direct link",
+    "packets": 9,
+    "min_rounds": 9,
+    "causal_cut_lower_bound": 9,
+    "shortest_path": 1,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Direct link",
+    "packets": 10,
+    "min_rounds": 10,
+    "causal_cut_lower_bound": 10,
+    "shortest_path": 1,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Direct link",
+    "packets": 11,
+    "min_rounds": 11,
+    "causal_cut_lower_bound": 11,
+    "shortest_path": 1,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Direct link",
+    "packets": 12,
+    "min_rounds": 12,
+    "causal_cut_lower_bound": 12,
+    "shortest_path": 1,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Direct link",
+    "packets": 13,
+    "min_rounds": 13,
+    "causal_cut_lower_bound": 13,
+    "shortest_path": 1,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Direct link",
+    "packets": 14,
+    "min_rounds": 14,
+    "causal_cut_lower_bound": 14,
+    "shortest_path": 1,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Direct link",
+    "packets": 15,
+    "min_rounds": 15,
+    "causal_cut_lower_bound": 15,
+    "shortest_path": 1,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Direct link",
+    "packets": 16,
+    "min_rounds": 16,
+    "causal_cut_lower_bound": 16,
+    "shortest_path": 1,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Direct link",
+    "packets": 17,
+    "min_rounds": 17,
+    "causal_cut_lower_bound": 17,
+    "shortest_path": 1,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Direct link",
+    "packets": 18,
+    "min_rounds": 18,
+    "causal_cut_lower_bound": 18,
+    "shortest_path": 1,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Direct link",
+    "packets": 19,
+    "min_rounds": 19,
+    "causal_cut_lower_bound": 19,
+    "shortest_path": 1,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Direct link",
+    "packets": 20,
+    "min_rounds": 20,
+    "causal_cut_lower_bound": 20,
+    "shortest_path": 1,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Direct link",
+    "packets": 21,
+    "min_rounds": 21,
+    "causal_cut_lower_bound": 21,
+    "shortest_path": 1,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Direct link",
+    "packets": 22,
+    "min_rounds": 22,
+    "causal_cut_lower_bound": 22,
+    "shortest_path": 1,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Direct link",
+    "packets": 23,
+    "min_rounds": 23,
+    "causal_cut_lower_bound": 23,
+    "shortest_path": 1,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Direct link",
+    "packets": 24,
+    "min_rounds": 24,
+    "causal_cut_lower_bound": 24,
+    "shortest_path": 1,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Three-hop chain",
+    "packets": 1,
+    "min_rounds": 3,
+    "causal_cut_lower_bound": 3,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Three-hop chain",
+    "packets": 2,
+    "min_rounds": 4,
+    "causal_cut_lower_bound": 3,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Three-hop chain",
+    "packets": 3,
+    "min_rounds": 5,
+    "causal_cut_lower_bound": 3,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Three-hop chain",
+    "packets": 4,
+    "min_rounds": 6,
+    "causal_cut_lower_bound": 4,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Three-hop chain",
+    "packets": 5,
+    "min_rounds": 7,
+    "causal_cut_lower_bound": 5,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Three-hop chain",
+    "packets": 6,
+    "min_rounds": 8,
+    "causal_cut_lower_bound": 6,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Three-hop chain",
+    "packets": 7,
+    "min_rounds": 9,
+    "causal_cut_lower_bound": 7,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Three-hop chain",
+    "packets": 8,
+    "min_rounds": 10,
+    "causal_cut_lower_bound": 8,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Three-hop chain",
+    "packets": 9,
+    "min_rounds": 11,
+    "causal_cut_lower_bound": 9,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Three-hop chain",
+    "packets": 10,
+    "min_rounds": 12,
+    "causal_cut_lower_bound": 10,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Three-hop chain",
+    "packets": 11,
+    "min_rounds": 13,
+    "causal_cut_lower_bound": 11,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Three-hop chain",
+    "packets": 12,
+    "min_rounds": 14,
+    "causal_cut_lower_bound": 12,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Three-hop chain",
+    "packets": 13,
+    "min_rounds": 15,
+    "causal_cut_lower_bound": 13,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Three-hop chain",
+    "packets": 14,
+    "min_rounds": 16,
+    "causal_cut_lower_bound": 14,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Three-hop chain",
+    "packets": 15,
+    "min_rounds": 17,
+    "causal_cut_lower_bound": 15,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Three-hop chain",
+    "packets": 16,
+    "min_rounds": 18,
+    "causal_cut_lower_bound": 16,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Three-hop chain",
+    "packets": 17,
+    "min_rounds": 19,
+    "causal_cut_lower_bound": 17,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Three-hop chain",
+    "packets": 18,
+    "min_rounds": 20,
+    "causal_cut_lower_bound": 18,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Three-hop chain",
+    "packets": 19,
+    "min_rounds": 21,
+    "causal_cut_lower_bound": 19,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Three-hop chain",
+    "packets": 20,
+    "min_rounds": 22,
+    "causal_cut_lower_bound": 20,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Three-hop chain",
+    "packets": 21,
+    "min_rounds": 23,
+    "causal_cut_lower_bound": 21,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Three-hop chain",
+    "packets": 22,
+    "min_rounds": 24,
+    "causal_cut_lower_bound": 22,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Three-hop chain",
+    "packets": 23,
+    "min_rounds": 25,
+    "causal_cut_lower_bound": 23,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Three-hop chain",
+    "packets": 24,
+    "min_rounds": 26,
+    "causal_cut_lower_bound": 24,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Merge bottleneck",
+    "packets": 1,
+    "min_rounds": 3,
+    "causal_cut_lower_bound": 3,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Merge bottleneck",
+    "packets": 2,
+    "min_rounds": 4,
+    "causal_cut_lower_bound": 3,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Merge bottleneck",
+    "packets": 3,
+    "min_rounds": 5,
+    "causal_cut_lower_bound": 3,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Merge bottleneck",
+    "packets": 4,
+    "min_rounds": 6,
+    "causal_cut_lower_bound": 4,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Merge bottleneck",
+    "packets": 5,
+    "min_rounds": 7,
+    "causal_cut_lower_bound": 5,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Merge bottleneck",
+    "packets": 6,
+    "min_rounds": 8,
+    "causal_cut_lower_bound": 6,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Merge bottleneck",
+    "packets": 7,
+    "min_rounds": 9,
+    "causal_cut_lower_bound": 7,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Merge bottleneck",
+    "packets": 8,
+    "min_rounds": 10,
+    "causal_cut_lower_bound": 8,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Merge bottleneck",
+    "packets": 9,
+    "min_rounds": 11,
+    "causal_cut_lower_bound": 9,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Merge bottleneck",
+    "packets": 10,
+    "min_rounds": 12,
+    "causal_cut_lower_bound": 10,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Merge bottleneck",
+    "packets": 11,
+    "min_rounds": 13,
+    "causal_cut_lower_bound": 11,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Merge bottleneck",
+    "packets": 12,
+    "min_rounds": 14,
+    "causal_cut_lower_bound": 12,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Merge bottleneck",
+    "packets": 13,
+    "min_rounds": 15,
+    "causal_cut_lower_bound": 13,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Merge bottleneck",
+    "packets": 14,
+    "min_rounds": 16,
+    "causal_cut_lower_bound": 14,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Merge bottleneck",
+    "packets": 15,
+    "min_rounds": 17,
+    "causal_cut_lower_bound": 15,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Merge bottleneck",
+    "packets": 16,
+    "min_rounds": 18,
+    "causal_cut_lower_bound": 16,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Merge bottleneck",
+    "packets": 17,
+    "min_rounds": 19,
+    "causal_cut_lower_bound": 17,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Merge bottleneck",
+    "packets": 18,
+    "min_rounds": 20,
+    "causal_cut_lower_bound": 18,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Merge bottleneck",
+    "packets": 19,
+    "min_rounds": 21,
+    "causal_cut_lower_bound": 19,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Merge bottleneck",
+    "packets": 20,
+    "min_rounds": 22,
+    "causal_cut_lower_bound": 20,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Merge bottleneck",
+    "packets": 21,
+    "min_rounds": 23,
+    "causal_cut_lower_bound": 21,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Merge bottleneck",
+    "packets": 22,
+    "min_rounds": 24,
+    "causal_cut_lower_bound": 22,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Merge bottleneck",
+    "packets": 23,
+    "min_rounds": 25,
+    "causal_cut_lower_bound": 23,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Merge bottleneck",
+    "packets": 24,
+    "min_rounds": 26,
+    "causal_cut_lower_bound": 24,
+    "shortest_path": 3,
+    "cut_capacity": 1
+  },
+  {
+    "network": "Two parallel routes",
+    "packets": 1,
+    "min_rounds": 2,
+    "causal_cut_lower_bound": 2,
+    "shortest_path": 2,
+    "cut_capacity": 2
+  },
+  {
+    "network": "Two parallel routes",
+    "packets": 2,
+    "min_rounds": 2,
+    "causal_cut_lower_bound": 2,
+    "shortest_path": 2,
+    "cut_capacity": 2
+  },
+  {
+    "network": "Two parallel routes",
+    "packets": 3,
+    "min_rounds": 3,
+    "causal_cut_lower_bound": 2,
+    "shortest_path": 2,
+    "cut_capacity": 2
+  },
+  {
+    "network": "Two parallel routes",
+    "packets": 4,
+    "min_rounds": 3,
+    "causal_cut_lower_bound": 2,
+    "shortest_path": 2,
+    "cut_capacity": 2
+  },
+  {
+    "network": "Two parallel routes",
+    "packets": 5,
+    "min_rounds": 4,
+    "causal_cut_lower_bound": 3,
+    "shortest_path": 2,
+    "cut_capacity": 2
+  },
+  {
+    "network": "Two parallel routes",
+    "packets": 6,
+    "min_rounds": 4,
+    "causal_cut_lower_bound": 3,
+    "shortest_path": 2,
+    "cut_capacity": 2
+  },
+  {
+    "network": "Two parallel routes",
+    "packets": 7,
+    "min_rounds": 5,
+    "causal_cut_lower_bound": 4,
+    "shortest_path": 2,
+    "cut_capacity": 2
+  },
+  {
+    "network": "Two parallel routes",
+    "packets": 8,
+    "min_rounds": 5,
+    "causal_cut_lower_bound": 4,
+    "shortest_path": 2,
+    "cut_capacity": 2
+  },
+  {
+    "network": "Two parallel routes",
+    "packets": 9,
+    "min_rounds": 6,
+    "causal_cut_lower_bound": 5,
+    "shortest_path": 2,
+    "cut_capacity": 2
+  },
+  {
+    "network": "Two parallel routes",
+    "packets": 10,
+    "min_rounds": 6,
+    "causal_cut_lower_bound": 5,
+    "shortest_path": 2,
+    "cut_capacity": 2
+  },
+  {
+    "network": "Two parallel routes",
+    "packets": 11,
+    "min_rounds": 7,
+    "causal_cut_lower_bound": 6,
+    "shortest_path": 2,
+    "cut_capacity": 2
+  },
+  {
+    "network": "Two parallel routes",
+    "packets": 12,
+    "min_rounds": 7,
+    "causal_cut_lower_bound": 6,
+    "shortest_path": 2,
+    "cut_capacity": 2
+  },
+  {
+    "network": "Two parallel routes",
+    "packets": 13,
+    "min_rounds": 8,
+    "causal_cut_lower_bound": 7,
+    "shortest_path": 2,
+    "cut_capacity": 2
+  },
+  {
+    "network": "Two parallel routes",
+    "packets": 14,
+    "min_rounds": 8,
+    "causal_cut_lower_bound": 7,
+    "shortest_path": 2,
+    "cut_capacity": 2
+  },
+  {
+    "network": "Two parallel routes",
+    "packets": 15,
+    "min_rounds": 9,
+    "causal_cut_lower_bound": 8,
+    "shortest_path": 2,
+    "cut_capacity": 2
+  },
+  {
+    "network": "Two parallel routes",
+    "packets": 16,
+    "min_rounds": 9,
+    "causal_cut_lower_bound": 8,
+    "shortest_path": 2,
+    "cut_capacity": 2
+  },
+  {
+    "network": "Two parallel routes",
+    "packets": 17,
+    "min_rounds": 10,
+    "causal_cut_lower_bound": 9,
+    "shortest_path": 2,
+    "cut_capacity": 2
+  },
+  {
+    "network": "Two parallel routes",
+    "packets": 18,
+    "min_rounds": 10,
+    "causal_cut_lower_bound": 9,
+    "shortest_path": 2,
+    "cut_capacity": 2
+  },
+  {
+    "network": "Two parallel routes",
+    "packets": 19,
+    "min_rounds": 11,
+    "causal_cut_lower_bound": 10,
+    "shortest_path": 2,
+    "cut_capacity": 2
+  },
+  {
+    "network": "Two parallel routes",
+    "packets": 20,
+    "min_rounds": 11,
+    "causal_cut_lower_bound": 10,
+    "shortest_path": 2,
+    "cut_capacity": 2
+  },
+  {
+    "network": "Two parallel routes",
+    "packets": 21,
+    "min_rounds": 12,
+    "causal_cut_lower_bound": 11,
+    "shortest_path": 2,
+    "cut_capacity": 2
+  },
+  {
+    "network": "Two parallel routes",
+    "packets": 22,
+    "min_rounds": 12,
+    "causal_cut_lower_bound": 11,
+    "shortest_path": 2,
+    "cut_capacity": 2
+  },
+  {
+    "network": "Two parallel routes",
+    "packets": 23,
+    "min_rounds": 13,
+    "causal_cut_lower_bound": 12,
+    "shortest_path": 2,
+    "cut_capacity": 2
+  },
+  {
+    "network": "Two parallel routes",
+    "packets": 24,
+    "min_rounds": 13,
+    "causal_cut_lower_bound": 12,
+    "shortest_path": 2,
+    "cut_capacity": 2
+  }
+]

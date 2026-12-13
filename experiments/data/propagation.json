@@ -1,0 +1,27 @@
+{
+  "seed": 20261213,
+  "grid_size": 151,
+  "edge_time_range": [
+    1,
+    3
+  ],
+  "axis_diagonal_speed": 3.5355339059327373,
+  "budget_speed": 5,
+  "finite_grid_samples": [
+    {
+      "radius": 15,
+      "min_speed": 0.4143118272254728,
+      "max_speed": 0.5460428630002977
+    },
+    {
+      "radius": 30,
+      "min_speed": 0.42297877049223515,
+      "max_speed": 0.5569945319608501
+    },
+    {
+      "radius": 60,
+      "min_speed": 0.44836701335799134,
+      "max_speed": 0.5576243392240361
+    }
+  ]
+}

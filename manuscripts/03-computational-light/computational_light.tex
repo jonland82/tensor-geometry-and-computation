@@ -1,0 +1,320 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Can Tensor Geometry Determine the Speed of Light?},pdfauthor={J. R. Landers}}
+\graphicspath{{experiments/plots/}{../../experiments/plots/}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\curl}{\nabla\times}
+\newcommand{\divg}{\nabla\cdot}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\vw}{v_{\rm wave}}
+\newcommand{\vl}{v_{\rm link}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Can Tensor Geometry Determine the Speed of Light?\par}
+\vspace{7pt}
+{\large A reversible lattice model with two different propagation speeds\par}
+\vspace{6pt}
+{\large J. R. Landers}\par
+\vspace{3pt}
+December 13, 2026
+\end{center}
+
+\noindent
+Send a smooth pulse through a reversible network. Then disturb one register and ask how far away the change can be detected in exact arithmetic. Must the two experiments give the same speed?
+
+We construct a network in which the smooth field obeys the source-free Maxwell equations in the continuum limit. With link length $a$ and cycle time $\tau$, its wave speed and the largest asymptotic speed of any nonzero response in the same linear walk are
+\[
+ \boxed{\displaystyle \vw=\frac{a}{2\tau},\qquad
+ v_{\rm support}=\frac{a}{\sqrt{2}\,\tau}.}
+\]
+The first speed is isotropic. The second is attained along face diagonals. The difference survives at arbitrarily large step counts, although the amplitude at the extreme points decays exponentially. A third experiment shows why this matters. Collect the squared amplitude outside an expanding sphere. For any speed above $\vw$, the fraction there vanishes at late times. For any smaller speed some input leaves a persistent fraction outside the sphere. We derive this sharp threshold from the entire lattice spectrum.
+
+\section{What can a computational clock measure?}
+
+Use the geometric price $H_p$ and recorded gate cost $K_p$ of the companion manuscript~\cite{speed}. A shared label of size $m$ costs $L\log_2 m$ across a separation $L$. A gate that lets a change at one input site alter a distant Boolean output costs at least one bit times the separation. A budget $E$ per gate and minimum round duration $\delta$ therefore give a radius $r=E/(1\,\mathrm{bit})$ and a speed ceiling $r/\delta$.
+
+A reversible counter can implement $j\mapsto j+1\bmod M$ once per cycle at a single site. Choose $M$ larger than the observation window. Its distinguishable readings count cycles at zero geometric price. The following observation extends the time-rescaling argument of~\cite{speed} to clocks built into the experiment.
+
+\begin{proposition}[Internal clocks]
+Any clock reading determined by the ordered tensor states and local records is unchanged by a common dilation of all event times. Such readings alone cannot fix a positive speed in metres per second.
+\end{proposition}
+\begin{proof}
+Replace every time $t$ by $\lambda t$ for $\lambda>0$. Every state, price, counter reading and coincidence of events is unchanged. A displacement $L$ in $N$ ticks still gives $L/N$ per tick, while $L/(N\tau)$ is divided by $\lambda$. Even a fixed lower bound $\delta$ permits every slowdown $\lambda\ge1$. An externally fixed tick duration would supply precisely the missing information.
+\end{proof}
+
+\noindent
+We will therefore calculate the dimensionless ratio $\vw\tau/a$. To predict it we need a law of evolution. We give the assumptions explicitly so that each can be varied.
+
+\newpage
+\section{A reversible rule on the price-bounded wires}
+
+Take a cubic lattice $a\Z^3$ with $0<a\le r$. Its six outgoing directions form the set $D=\{\pm e_1,\pm e_2,\pm e_3\}$. For every $d\in D$ give the link a real two-component amplitude in the plane $d^\perp$. At a site these form a twelve-dimensional vector $\psi$. A cycle mixes the twelve coordinates by a local orthogonal matrix $C$ and then transports each pair by $ad$:
+\begin{equation}
+ \psi_d(x+ad,t+\tau)=(C\psi(x,t))_d. \label{walk}
+\end{equation}
+Every operation has an inverse. The sum of squared amplitudes is conserved, and the amount sent down a link is exactly the squared norm of its outgoing pair. This is a discrete local balance law.
+
+\paragraph{Implementation and timing.}
+Use one two-level register per coordinate. Work on the linear span of strings with exactly one occupied register. Its coefficients are the amplitudes above. Extend $C$ locally by the identity on all other local occupation sectors. Routing moves a register, including its empty state, from sender to receiver. Its recorded tensor is one binary wire of price $a$ in bit-metres. Moves in opposite directions use distinct registers and each is charged separately. The routing layer is a permutation of tensor factors. For a finite test, place the boundary beyond the reachable region. Complete the routing there by reflecting outward channels into unused incoming slots at the same site.
+
+This uses real orthogonal local maps beyond Boolean permutations. They preserve $H_p$ by local invertibility. The new norm law and choice of sectors are additional structure. With a mixing round and a routing round, $\tau\ge 2\delta$. The link rate $\vl=a/\tau$ describes a complete cycle. Counting the pair on one link as one four-level gate would instead cost $2a$ in bit-metres.
+
+\paragraph{Choosing the slow variables.}
+Assume that the stationary uniform amplitudes consist of one ordinary vector $P$ and one axial vector $Q$. For a signed permutation $R$ of the axes these transform by $R$ and $(\det R)R$, respectively. Link amplitudes transform as ordinary vectors. Require a symmetry-respecting isometry $W$ from $F=(P,Q)$ into the link space. Write $T_d=I-dd\T$ and $X_d y=d\times y$.
+
+\begin{proposition}[Minimal transverse encoding]
+Up to independent choices of sign for $P,Q$, cubic symmetry including reflections forces
+\[
+ (WF)_d=W_d F=\tfrac12(T_dP-X_dQ).
+\]
+\end{proposition}
+\begin{proof}
+For $d=e_3$, a half turn about $d$ fixes both longitudinal inputs and reverses the output plane. Thus neither longitudinal component contributes. A planar matrix commuting with a quarter turn is a linear combination of $I$ and the quarter turn. Reflection in a plane containing $d$ leaves only $I$ for the ordinary input and only the quarter turn for the axial input. The other directions follow by symmetry. Hence $W_d F=bT_dP+hX_dQ$ for each direction. Opposite directions cancel the cross terms and $\sum_d T_d=4I$. Isometry gives $4b^2=4h^2=1$.
+\end{proof}
+
+\noindent
+Choose the simplest involution with this fixed space, $C=2WW\T-I$. In fact an orthogonal involution with exactly this fixed space must act by $-I$ on its orthogonal complement.
+
+\newpage
+\section{Deriving the field equation}
+
+For $k\in\R^3$ let $D(k)$ multiply link $d$ by $d\cdot k$. Define
+\[
+ A(k)=\begin{pmatrix}0&-X_k\\ X_k&0\end{pmatrix},
+ \qquad X_k y=k\times y.
+\]
+On a plane wave with spatial factor $e^{ik\cdot x}$ the exact one-cycle operator is $U_a(k)=e^{-iaD(k)}C$. Complex coefficients here are Fourier notation for a real evolution.
+
+\begin{theorem}[Continuum dynamics]\label{continuum}
+Hold $\vl=a/\tau$ fixed as $a\to0$. For fixed $k$ and bounded $n\tau$,
+\[
+ U_a(k)^n W=W\exp[-i n\tau\,(\vl/2) A(k)]+O(a)
+\]
+in operator norm. The error is uniform on bounded wave-number sets. The limiting fields obey
+\begin{equation}
+ \partial_tP=\vw\,\curl Q,\qquad
+ \partial_tQ=-\vw\,\curl P,\qquad \boxed{\vw=\vl/2}. \label{curl}
+\end{equation}
+\end{theorem}
+\begin{proof}
+First compute the velocity seen by the stationary subspace. From $T_dX_d=X_d$ and $X_d\T X_d=T_d$,
+\[
+ W_d\T W_d=\tfrac14
+ \begin{pmatrix}T_d&-X_d\\X_d&T_d\end{pmatrix},
+ \qquad
+ M=W\T D(k)W=\sum_d(d\cdot k)W_d\T W_d=\tfrac12 A(k).
+\]
+The diagonal blocks cancel between opposite links. A single step also throws some amplitude out of the stationary subspace. To control it put $\Pi=WW\T$ and
+\[
+ Z=-\tfrac i2(I-\Pi)D(k)W,\qquad W_a=W+aZ.
+\]
+Since $CZ=-Z$ and $CW=W$, expanding both sides gives
+\[
+ U_a(k)W_a=W_a e^{-iaM}+O(a^2|k|^2).
+\]
+Indeed the first-order identity is $-Z-iD(k)W=Z-iWM$. Both evolution matrices are unitary. Telescoping $n$ steps and replacing $W_a$ by $W$ at each endpoint costs at most $O(na^2|k|^2+a|k|)$. This proves the limit. Fourier inversion gives \eqref{curl}, directly for band-limited data by the uniform estimate.
+\end{proof}
+
+\paragraph{What the limit describes.}
+Initial data here have the form $WF$. The other six uniform modes alternate sign each tick. The theorem makes no approximation claim for arbitrary lattice-scale disturbances. To read off dispersion, $U_a(k)$ has six eigenvalues near $+1$ and six near $-1$ for small $a|k|$. In the $W$ block the diagonal term is $I-iaM+O(a^2|k|^2)$, both off-diagonal blocks are $O(a|k|)$, and the opposite block stays separated by a gap near two. Eliminating that block changes the first only to second order. Thus the first-order frequencies are the eigenvalues of $\vl M$.
+
+\newpage
+\section{When the wave can be called electromagnetic}
+
+Taking divergences in \eqref{curl} shows that both divergences are constant in time. Select data with $\divg P=\divg Q=0$. This selection excludes two static longitudinal modes. Taking a second time derivative and using $\curl(\curl P)=\nabla(\divg P)-\nabla^2P$ yields
+\[
+ \partial_t^2 F=\vw^2\nabla^2F,\qquad \omega^2=\vw^2|k|^2.
+\]
+For $k\ne0$ and $\omega=\vw|k|$ we have $P\perp k$ and $Q=\widehat k\times P$. Exactly two independent polarizations remain. The local continuum energy balance is
+\[
+ \partial_t\frac{|P|^2+|Q|^2}{2}+\divg(\vw P\times Q)=0.
+\]
+These are the free Maxwell equations in scaled variables~\cite{maxwell}. With $\mathcal E=P$ and $\mathcal B=Q/\vw$, one has $\partial_t\mathcal B=-\curl\mathcal E$ and $\partial_t\mathcal E=\vw^2\curl\mathcal B$. Locally on a contractible region, $\mathcal B=\curl\mathcal A$ and $\mathcal E=-\nabla\phi-\partial_t\mathcal A$. Adding $\nabla\chi$ to $\mathcal A$ and subtracting $\partial_t\chi$ from $\phi$ leaves both fields unchanged. This potential redundancy follows in the continuum. We have assumed neither a microscopic gauge symmetry nor a coupling to charges.
+
+\section{Why the factor of one half is sharp}
+
+Is the half due to the choice of the cubic grid? Consider any finite set of channels moving at velocities $u_j$, $|u_j|\le b$, with one streaming layer per cycle. Let an isometry $W$ embed the six stationary field components and put $B_j=W_j\T W_j$ for its channel blocks. Then $B_j$ are positive semidefinite and sum to $I_6$.
+
+\begin{theorem}[Sharp bound for a single streaming layer]\label{half}
+Suppose the compressed first-order dynamics on all six components have the Maxwell form
+\[
+ \sum_j (u_j\cdot k)B_j=sA(k) \qquad\text{for every } k,\quad s\ge0.
+\]
+Then $s\le b/2$. For $b>0$, equality requires every nonzero block $B_j$ to be supported on the $+b$ eigenspace of $A(u_j)$, with $|u_j|=b$. These conditions also suffice under the stated identity.
+\end{theorem}
+\begin{proof}
+$A(k)$ is symmetric and $A(k)^2$ has two diagonal blocks $|k|^2 I-kk\T$. Hence $\tr A(e_i)^2=4$ and $A(u_j)\le bI$. Multiply each coordinate identity by $A(e_i)$, take traces and sum:
+\[
+ 12s=\sum_j\tr[A(u_j)B_j]\le b\sum_j\tr B_j=6b .
+\]
+Each deficit is the squared Frobenius norm of $(bI-A(u_j))^{1/2} B_j^{1/2}$. All vanish exactly under the stated range condition. Theorem~\ref{continuum} attains equality with $b=\vl$.
+\end{proof}
+
+\noindent
+The result concerns a representation of the full six-component generator by positive channel weights. Other architectures, including products of directional shifts as in related walk constructions~\cite{walk}, require their own timing and velocity analysis.
+
+\newpage
+\section{How far can a point disturbance travel?}
+
+We now keep the lattice spacing fixed. Start with an arbitrary twelve-component amplitude at the origin and zero elsewhere. Let $S_n$ be the sites at which the linear map from this initial vector to the amplitude after $n$ cycles is nonzero. Use lattice units for the sites, so $x\in S_n$ denotes physical displacement $ax$.
+
+\begin{theorem}[Exact support hull]\label{support}
+For every positive even $n$, the convex hull of $S_n/n$ is
+\[
+ \mathcal P=\{y\in\R^3:\ \|y\|_\infty\le\tfrac12,\ \|y\|_1\le1\}.
+\]
+It has twelve vertices, the signed permutations of $(1/2,1/2,0)$. The largest asymptotic Euclidean speed of a nonzero response is $\vl/\sqrt2$.
+\end{theorem}
+\begin{proof}
+The block from an incoming plane $e^\perp$ to an outgoing plane $d^\perp$ is
+\[
+ C_{de}=\tfrac12(T_d T_e-X_d X_e)-\mathbf1_{d=e}I
+ \quad\text{on } e^\perp .
+\]
+For $e=d$ and $e=-d$ it vanishes. For $e\perp d$, the vectors $d$ and $d\times e$ are an orthonormal basis of $e^\perp$. The block sends them to $-e/2$ and $(d\times e)/2$, respectively. Thus every step after the first must change axis, and every allowed turn is an isometry times $1/2$.
+
+Consequently each axis occurs at most $\lceil n/2\rceil$ times and the total absolute displacement is at most $n$. For even $n$ this proves containment. The polytope is a cube of side one with the eight corners truncated at the edge midpoints. To reach $(n/2,n/2,0)$ one can only alternate $+e_1,+e_2$ in one of two orders. Choose the initial vector by inverting $C$ on a vector supported on the first outgoing direction alone. This isolates one order. The arriving norm for unit input is $2^{-(n-1)}$, so cancellation cannot remove the vertex. Symmetry gives all twelve vertices and proves equality of hulls. The same counting bound for odd $n$ gives the same limiting maximum, achieved along the even subsequence.
+\end{proof}
+
+\paragraph{The size of the effect.}
+At each vertex there are two choices of first direction, each with two orthogonal input polarizations. The last directions differ as well. The squared Frobenius norm of the transfer block is therefore $4(1/4)^{n-1}=16/4^n$. Exact distinguishability at a site can be exponentially fragile. The theorem makes no claim about a channel capacity at fixed noise or a detection probability bounded away from zero.
+
+\paragraph{A controlled change of dynamics.}
+Add six resting coordinates at each site and use
+\[
+ W_q F=(\sqrt q\,WF,\sqrt{1-q}\,F),\qquad C_q=2W_qW_q\T-I,\quad 0\le q\le1 .
+\]
+The same proof as Theorem~\ref{continuum} replaces $M$ by $qM$. Thus $\vw=q a/(2\tau)$ at identical wire price, spacing and cycle time. Even the architecture can be held fixed by keeping the resting coordinates for every $q$. At $q=0$ the stationary fields do not propagate. This family isolates a freedom beyond the choice of units.
+
+
+\newpage
+\section{The speed of a wave packet at any wavelength}
+
+The extreme points in Theorem~\ref{support} carry little amplitude. Could a large number of paths slightly inside those points carry a substantial fraction of a disturbance faster than $\vw$? We answer this for the minimal walk ($q=1$). Use dimensionless momentum $p=ak$ and write $c_i=\cos p_i$, $S=c_1c_2+c_2c_3+c_3c_1$ and $f=(1+S)/4$.
+
+\begin{theorem}[Full dispersion relation]\label{bands}
+The characteristic polynomial of the twelve-channel step is
+\[
+ \det(zI-U)=\big[(z^2-1)(z^4+(1-S)z^2+1)\big]^2.
+\]
+For each dispersive eigenvalue $e^{-i\theta}$ one has $\cos^2\theta=f$. Wherever the band is smooth, its group speed satisfies $\vl|\nabla_p\theta|\le\vl/2$. The bound is sharp.
+\end{theorem}
+\begin{proof}
+Complexify the link planes and split each by the two eigenvalues $\pm i$ of $X_d$ on $d^\perp$. The map acting by $X_d$ on each link intertwines $W$ with $(P,Q)\mapsto(Q,-P)$ and commutes with streaming. In the $+i$ sector write $(P,Q)=(v,iv)/\sqrt2$. The encoded link is $L_d v/\sqrt2$ with $L_d=(T_d-iX_d)/2$, a rank-one Hermitian projector. Choose a unit vector $h_d$ spanning its range. In the resulting six scalar coordinates the collision has entries $h_d^*h_e-\mathbf1_{d=e}$. The other sector uses conjugate vectors.
+
+The six-dimensional step has determinant $-1$ (three negative reflection eigenvalues and paired streaming phases) and zero diagonal. For perpendicular directions $|h_d^*h_e|^2=\tr(L_d L_e)=1/4$, and opposite directions are orthogonal. Thus the sum of principal minors of size two is
+\[
+ -\tfrac14\sum_{i<j}\sum_{\sigma,\rho=\pm1}e^{-i(\sigma p_i+\rho p_j)}=-S.
+\]
+Every principal minor of size three vanishes. An opposite pair kills both three-cycles. For three mutually perpendicular axes the unphased determinant is $2\operatorname{Re}\tr(L_d L_e L_g)=0$. Indeed $T_d T_e T_g=0$ and the terms with two cross matrices have zero trace since $X_dX_e=ed\T$ for $d\perp e$ and the $T_g$ are diagonal. Row phases preserve zero. For a unitary matrix of determinant $-1$, complementary elementary symmetric sums of eigenvalues are negative conjugates, by taking reciprocal eigenvalues. This gives the stated factor in both sectors.
+
+For the speed bound, take independent signs $Y_i$ with means $c_i$. The probability that all three agree is $f$. Let $H$ indicate agreement. The three centered, standardized signs are orthonormal in mean square. The squared projection of $H-f$ onto sign $i$ is
+\[
+ (1-c_i^2)(c_j+c_k)^2/16=(\partial_{p_i}f)^2
+ \quad (\{i,j,k\}=\{1,2,3\}).
+\]
+This follows by conditioning on $Y_i$ in $H=(1+Y_1Y_2+Y_2Y_3+Y_3Y_1)/4$. Bessel's inequality now gives $|\nabla f|^2\le f(1-f)$, extended by continuity to deterministic signs. Differentiate $\cos^2\theta=f$ to obtain $|\nabla\theta|\le1/2$ for $0<f<1$. On a coordinate axis $f=\cos^2(p_i/2)$, attaining the bound. The constant bands have zero velocity.
+\end{proof}
+
+\newpage
+\section{How much of a pulse gets through?}
+
+Give a point impulse at the origin unit norm and define the measure
+\[
+ \mu_n=\sum_{x\in\Z^3}\|\psi_n(x)\|^2\,\delta_{x/n}.
+\]
+The weight counts the fraction of total squared amplitude. This choice uses the conserved norm of the walk. It does not assign a probability interpretation to a general tensor price.
+
+\begin{theorem}[Sharp speed for transport of squared amplitude]\label{transport}
+For each $\epsilon>0$ and every unit point impulse,
+\[
+ \lim_{n\to\infty}\sum_{|x|\ge (1/2+\epsilon)n}\|\psi_n(x)\|^2=0.
+\]
+For each unit direction $w$ and $\epsilon>0$, some unit point impulse has a strictly positive limiting lower fraction in $|x/n-w/2|<\epsilon$. Thus the outer radius for transport of a nonvanishing fraction is isotropic and equals the Maxwell speed after restoring units.
+\end{theorem}
+\begin{proof}
+We give the Fourier argument for this walk, following the weak-limit approach of~\cite{weak}. Let $v$ be the input vector and use normalized Lebesgue measure $dp$ on the momentum torus. Away from $f=0,1$, the distinct phases $\theta_b(p)$ and their orthogonal spectral projections $P_b(p)$ can be chosen smoothly locally. The exceptional set has measure zero since $f$ and $1-f$ are nonzero trigonometric polynomials. With Fourier convention $e^{-ip\cdot x}$, Parseval gives
+\[
+ \int e^{i\xi\cdot y}\,d\mu_n(y)=
+ \int v^*U(p)^{*n}U(p-\xi/n)^n v\,dp .
+\]
+Expand both factors spectrally. For different bands the product of projections tends to zero. For a matching band the phase tends to $\exp(i\xi\cdot\nabla\theta_b)$ and the weight tends to $\|P_b v\|^2$. The integrand is bounded by one. Dominated convergence and the continuity theorem for characteristic functions give the weak limit
+\[
+ \mu_\infty=\int\sum_b\|P_b(p)v\|^2\,\delta_{\nabla\theta_b(p)}\,dp.
+\]
+By Theorem~\ref{bands} the closed exterior in the first assertion has zero limiting measure, which proves the upper bound. For sharpness, near $p=tw$ as $t\downarrow0$ the positive small phase has gradient approaching $w/2$, since $f=1-|p|^2/4+O(|p|^4)$ and $\nabla f=-p/2+O(|p|^3)$. An open momentum region therefore maps into any specified open ball around $w/2$. Summing the weights of this band over the twelve real coordinate inputs gives its positive rank. At least one input gives positive limiting mass there. The open-set lower bound for weak convergence finishes the proof.
+\end{proof}
+
+\paragraph{Scope of the conclusion.}
+The outer speed is the same for a long wave and for transport of a persistent fraction of an impulse. A detector collecting an expanding region can use this second criterion. A fixed receiver, repeated injection of energy, feedback, other occupation sectors and the rate of reliable communication require separate estimates. The exact mathematical support remains larger.
+
+\newpage
+\section{What moving observers would have to agree on}
+
+Suppose the closed convex cone of \emph{all} available signal displacements is invariant under spatial rotations in one frame. Assume waiting, a finite positive supremum $V$ of speed and the ability to take limits and concatenate experiments in forming this cone. Its time-one slice is a ball, since rotations supply the limiting sphere and convexity fills it. Put $y=(Vt,x)$ and $\eta=\operatorname{diag}(1,-1,-1,-1)$. The cone is then $y_0\ge |x|$.
+
+\begin{proposition}[Conditional three-dimensional kinematics]
+Let linear frame changes $B(u)$ for relative velocity $u$ map this common future cone onto itself. Suppose $B(-u)=B(u)^{-1}$ and $B(-u)=J B(u)J$ with $J=\operatorname{diag}(1,-I_3)$. They preserve $V^2t^2-|x|^2$. With spatial axes aligned up to an output rotation or reflection, the boost along $u$ is
+\[
+ t'=\gamma(t-u\cdot x/V^2),\qquad x'_\parallel=\gamma(x_\parallel-ut),\qquad
+ x'_\perp=x_\perp,\quad \gamma=(1-|u|^2/V^2)^{-1/2}.
+\]
+\end{proposition}
+\begin{proof}
+Write $B\T\eta B$ in blocks $h,b\T,b,G$. Its form vanishes on $(1,n)$ for every unit $n$. Subtracting the equation for $-n$ gives $b=0$. Then $n\T G n=-h$ implies $G=-hI$ by polarization. Interior preservation gives $h>0$. The inverse has scale $1/h$ while conjugation by $J$ leaves $h$ unchanged, so $h=1$. The displayed boost preserves the form by expansion and sends the future unit vector along the moving origin to the time axis. Composing its inverse with $B$ in the order $B B_{\rm boost}^{-1}$ fixes that axis and acts orthogonally on its spatial complement.
+\end{proof}
+
+\paragraph{A test that forces equality.}
+Suppose in addition that boosts of every sufficiently small velocity preserve the \emph{same vacuum wave branch}, whose rays in every frame have a single speed $s>0$. A collinear boost of scalar speed $u$ small enough to preserve the sign sends a ray speed $s$ to
+\[
+ s'=\frac{s-u}{1-us/V^2}.
+\]
+Setting $s'=s$ for any such nonzero $u$ gives $s^2=V^2$. Equivalently a finite discrete family of positive ray speeds closed under small boosts must fix each speed by continuity. A medium that transforms along with the observer need not satisfy the vacuum hypothesis.
+
+\paragraph{Applying the test.}
+The twelve-channel walk fails the rotation premise for its exact support hull. Along an axis the limiting reach is $\vl/2$, along a face diagonal it is $\vl/\sqrt2$. Its smooth transverse sector alone has a spherical wave cone and admits the continuum wave speed as an invariant scale. To equate this with a universal signalling speed one must explain why all accessible probes share that cone. Theorem~\ref{transport} supplies a reason to use that sphere for a particular measurement in the grid frame. Its proof supplies no transformation law for moving clocks or detectors.
+
+\paragraph{Testing the continuum approximation.}
+For the convergence test take $k=(1,-2,3)$, $a=\tau=1/n$ and $t=1$. The full operator error in Theorem~\ref{continuum} for $q=1$ was
+\[
+\begin{array}{c|rrrrrr}
+ n&16&32&64&128&256&512\\\hline
+ \text{error}&0.07853&0.03922&0.01960&0.00980&0.00490&0.00245
+\end{array}
+\]
+These checks test the construction and the limiting argument. They supply no experimental evidence about the microscopic structure of vacuum.
+
+
+\newpage
+\section{Numerical checks and physical interpretation}
+
+{\centering\includegraphics[width=.90\linewidth]{10_maxwell_walk.png}\par}
+
+\noindent
+\textbf{Left.} Each dot is a nonzero transfer block, computed with integer numerators. The circle shows the continuum wavefront in the same units. \textbf{Right.} Direct diagonalization of the twelve-dimensional step gives two coincident positive slow branches in the sampled directions. Their phase speeds approach $1/2$ at long wavelengths. Finite wave numbers reveal the underlying grid.
+
+\medskip
+\noindent
+The script \texttt{experiments/maxwell\_walk.py} propagates all twelve input columns, checks their Gram matrix and tests each extreme block through twelve ticks. There are 923 occupied sites in three dimensions at tick twelve. At $a|k|=10^{-3}$, the maximum absolute error across six slow branches and 100 seeded directions was below $7\times10^{-9}$ for both $q=1$ and $q=0.6$. Across 1,027 momenta the maximum spectral residual was $2.2\times10^{-14}$ or less. A finite-difference check gave group speeds agreeing with the analytic gradient within $6\times10^{-9}$ away from crossings.
+
+\paragraph{What would predict a number?}
+If the minimal transverse walk describes vacuum light at long wavelengths, it predicts $c\tau/a=1/2$. A comparison with an independently specified length and clock could test that ratio. Setting $a=2c\tau$ by calibration would make the test circular. In SI the metre already fixes $c$ to exactly $299\,792\,458$ metres per second~\cite{si}. Neither that convention nor geometric conservation selects the walk, excludes other signal channels or fixes a physical tick. The derivation yields a conditional wave speed and a concrete obstruction to identifying it with the fastest microscopic response.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{1pt}
+\bibitem{speed} J. R. Landers, \emph{Can Computational Constraints Give Rise to a Universal Speed Limit?} Companion manuscript, December 13, 2026.
+\bibitem{maxwell} MIT OpenCourseWare, \href{https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/48e49265efad6d80f5eb4216e6554d5b_MIT8_07F12_ln17.pdf}{\emph{Electromagnetism II}, Lecture 17} (2012).
+\bibitem{walk} L. Mlodinow and T. A. Brun, \href{https://arxiv.org/abs/2011.05597}{\emph{Fermionic and bosonic quantum field theories from quantum cellular automata in three spatial dimensions}} (2020). Related derivation of free fields from walks.
+\bibitem{si} BIPM, \href{https://www.bipm.org/en/si-base-units/metre}{\emph{SI base unit of length, the metre}}.
+\bibitem{weak} G. Grimmett, S. Janson and P. F. Scudo, \href{https://arxiv.org/abs/quant-ph/0309135}{\emph{Weak limits for quantum random walks}} (2003).
+\end{thebibliography}
+\end{document}

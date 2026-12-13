@@ -1,0 +1,28 @@
+{
+  "total": 256,
+  "reversible": 24,
+  "counts": [
+    {
+      "rank": 1,
+      "cost": 0,
+      "count": 16
+    },
+    {
+      "rank": 2,
+      "cost": 1,
+      "count": 96
+    },
+    {
+      "rank": 3,
+      "cost": 2,
+      "count": 128
+    },
+    {
+      "rank": 4,
+      "cost": 2,
+      "count": 16
+    }
+  ],
+  "tight": 128,
+  "max_gap": 0.4150374992788439
+}

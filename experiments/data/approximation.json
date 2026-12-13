@@ -1,0 +1,82 @@
+{
+  "copy_tradeoff": [
+    {
+      "n": 4,
+      "failure": "0",
+      "bits": 4
+    },
+    {
+      "n": 4,
+      "failure": "1/10",
+      "bits": 4
+    },
+    {
+      "n": 4,
+      "failure": "1/2",
+      "bits": 3
+    },
+    {
+      "n": 4,
+      "failure": "9/10",
+      "bits": 1
+    },
+    {
+      "n": 4,
+      "failure": "99/100",
+      "bits": 0
+    },
+    {
+      "n": 8,
+      "failure": "0",
+      "bits": 8
+    },
+    {
+      "n": 8,
+      "failure": "1/10",
+      "bits": 8
+    },
+    {
+      "n": 8,
+      "failure": "1/2",
+      "bits": 7
+    },
+    {
+      "n": 8,
+      "failure": "9/10",
+      "bits": 5
+    },
+    {
+      "n": 8,
+      "failure": "99/100",
+      "bits": 2
+    },
+    {
+      "n": 16,
+      "failure": "0",
+      "bits": 16
+    },
+    {
+      "n": 16,
+      "failure": "1/10",
+      "bits": 16
+    },
+    {
+      "n": 16,
+      "failure": "1/2",
+      "bits": 15
+    },
+    {
+      "n": 16,
+      "failure": "9/10",
+      "bits": 13
+    },
+    {
+      "n": 16,
+      "failure": "99/100",
+      "bits": 10
+    }
+  ],
+  "exhaustive_n2_b1_max_correct": 2,
+  "epsilon_min": 1e-08,
+  "distance_at_epsilon_min": 1e-08
+}
