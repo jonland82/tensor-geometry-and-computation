@@ -11,12 +11,13 @@ function researchMap(nodes, select, preview, compare) {
   const rand=()=> (seed=seed*16807%2147483647)/2147483647;
   const stars=Array.from({length:1450},()=>[rand()*2.6-1.3,rand()*2.6-1.3,rand()*1.7-.85,rand()]);
   const TAU=2*Math.PI;
-  function texture(color) {
+  function texture(color, midtone) {
     const surface=document.createElement('canvas');
     surface.width=surface.height=256;
     const c=surface.getContext('2d');
     const gradient=c.createRadialGradient(85,60,0,122,115,153);
     ['#ffffff',color,'#121938',color].forEach((v,i)=>gradient.addColorStop([0,.4,.86,1][i],v));
+    if(midtone)gradient.addColorStop(.64,midtone);
     c.beginPath();c.arc(128,128,126,0,TAU);c.clip();
     c.fillStyle=gradient;c.fillRect(0,0,256,256);
     c.translate(128,128);c.rotate(-.55);
@@ -36,7 +37,7 @@ function researchMap(nodes, select, preview, compare) {
     c.beginPath();c.arc(0,0,126,0,TAU);c.stroke();
     return surface;
   }
-  const textures=groups.map(([,color])=>texture(color));
+  const textures=groups.map(([,color,midtone])=>texture(color,midtone));
   for(const n of nodes){
     const but=document.createElement('button');
     but.className='node'+(n.file?'':' reference');

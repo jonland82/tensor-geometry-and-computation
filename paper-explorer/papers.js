@@ -1,7 +1,7 @@
 // Coordinates describe a designed opening view. Links and semantic scores are separate data.
 const groups = [
   ['Foundations','#ffb662'], ['Wave dynamics','#53e2df'],
-  ['Algorithms','#bb9bff'], ['Learning','#ff8298'], ['Literature','#b1c5e0']
+  ['Algorithms','#80b3ff','#123c83'], ['Learning','#ff8298'], ['Literature','#b1c5e0']
 ];
 const papers = [
 {
