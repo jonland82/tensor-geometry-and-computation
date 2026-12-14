@@ -3,7 +3,7 @@ function researchMap(nodes, select, preview, compare) {
   const scene = document.querySelector('#scene'), canvas = scene.querySelector('canvas');
   const ctx = canvas.getContext('2d'), markers = document.querySelector('#markers');
   const orbit = document.querySelector('#orbit'), tip = document.querySelector('#hint');
-  const defaultZoom = 0.9;
+  const defaultZoom = 0.765;
   let yaw=0, pitch=0, zoom=defaultZoom, panX=0, panY=0, w=0, h=0, unit, frame, lastTime;
   let selection, visible=[], lines=[], hovered, hoveredLine, spin=false, moved=false, pinched=false;
   const fingers = new Map();
