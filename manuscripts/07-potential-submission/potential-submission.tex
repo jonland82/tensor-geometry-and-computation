@@ -1,0 +1,278 @@
+\pdfoutput=1
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={One Extra Bit for Ordered Progressive Comparison},pdfauthor={J. R. Landers}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ord}{\mathrm{ORD}}
+\newcommand{\opt}{\mathrm{OPT}}
+\newcommand{\lgx}{\log_2}
+\newcommand{\sref}[2]{\href{#1}{\emph{#2}}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries One Extra Bit for Ordered Progressive Comparison\par}
+\vspace{9pt}
+{\large J. R. Landers\par}
+\vspace{3pt}
+December 13, 2026
+\end{center}
+\begin{abstract}
+A sender streams a score from an ordered alphabet of size $M$. A receiver knows a private threshold and stops reading as soon as the comparison is certain. In the two-site Euclidean tensor framework, the expected price of the remaining binary comparison, normalized by distance, equals the probability that another bit is needed. How much do we lose by keeping scores in order? At the minimum height $B=\lceil\lgx M\rceil$, restricting every prefix to an interval can increase expected decision length by a factor of $B$. We show that at height $B+1$ the factor is at most three, even against unrestricted trees of arbitrary height. In the converted tree a pair resolved after $d>0$ bits needs at most $2d+1$ bits. A second choice of deadlines bounds the mean overhead by the entropy of the stopping depth plus two bits. We compute the exact interval optimum at height $B+s$ in $O((s+1)M^2)$ time by exploiting the Monge structure of threshold ambiguity. On a split MNIST comparison, a seven-bit tree reduces the mean prefix read from 2.59 bits for six-bit binary order to 1.91, with identical quantized predictions.
+\end{abstract}
+
+\section{A long message can contain a short answer}
+
+A machine has computed a six-bit score. Across a link, a second machine needs to know whether the score is at least 32. The leading bit answers that question. If instead the threshold is 1 and the score is 1, ordinary binary order makes the receiver wait for all six bits. The sender does not know which question is being asked. How should it order the information?
+
+The starting point is OpenAI's Euclidean tensor price theorem~\cite[Theorem 1.1]{openai}. It assigns a binary wire between two sites a price equal to their distance. Applied to a recorded table of comparisons, the two-site price recovers the worst-case requirement to distinguish every score. Yet the price of the full table says little about when a particular receiver can act. We show that restricting the table to the current prefix and the receiver's threshold gives a different quantity. Its expected price at depth $d$, divided by the link length, is exactly the probability that the receiver still needs another bit.
+
+\paragraph{Main result.}
+Call a tree \emph{ordered} if every prefix represents consecutive scores. An ordered split updates just one endpoint of the current interval. An unrestricted first bit, however, can put distant scores together. We show that one additional bit of worst-case depth suffices to control this risk for every input law. The proof replaces each arbitrary split by at most two boundaries in score order and assigns those boundaries deadlines on a binary grid. Our algorithm attains the mean guarantee in time linear in the size of a dense probability table, without finding an unrestricted optimum.
+
+\paragraph{What is measured.}
+The receiver can act while the sender is still talking. We count bits read until exact certification. Saving transmitted bits would additionally require cancellation or a feedback mechanism. We assume neither.
+
+\paragraph{Guide to the results.}
+Propositions~\ref{prop:gap} and~\ref{prop:lower} show how expensive order can be with zero or one extra bit. Theorem~\ref{thm:convert} bounds the loss with one extra bit by three, leaving a gap between two and three. Theorem~\ref{thm:time} turns the structural bound into an algorithm. We then compare the exact algorithm with binary order and a greedy encoder on three classification tasks.
+
+\newpage
+\section{The comparison model and its geometric cost}
+Let $M\ge2$, $X\in\{0,\ldots,M-1\}$, $T\in\{0,\ldots,M\}$ and $f(x,t)=\one[x\ge t]$. A deterministic sender observes only $X$. It follows a binary tree, emitting one bit per edge. A receiver observes $T$ and the bits in sequence. The schedule provides no side channel. The joint law $p(x,t)$ specifies the objective. Correctness is required on the entire Cartesian domain, including pairs of probability zero.
+
+For a tree $A$ let $C_d(x)$ be the scores compatible with the first $d$ bits for $x$. Keep a completed leaf unchanged at subsequent depths. Every leaf must be a singleton since $x<x'$ are distinguished by $t=x'$. Remove redundant unary nodes. Thus the tree has $M$ leaves and height at most $M-1$. Define
+\[
+ L_A(x,t)=\min\{d\ge0:t\le\min C_d(x)\ \text{or}\ t>\max C_d(x)\}.
+\]
+At any earlier depth the two extreme scores give opposite answers. The stopping rule is therefore exact and earliest possible for that tree. Thresholds 0 and $M$ require no observations. Each internal threshold requires at least one bit for every score. For a height budget $D\ge B$ write
+\[
+ \ord_D=\min_{\substack{A\ \text{ordered}\\\mathrm{height}(A)\le D}}\E_p L_A,
+ \qquad \opt_D=\min_{\mathrm{height}(A)\le D}\E_p L_A,\qquad
+ \opt=\opt_{M-1}.
+\]
+Child labels may be exchanged freely. In an ordered tree we conventionally put smaller scores on the left.
+
+\subsection{What the full transcript costs}
+Record the score at the sender and the threshold and output at the receiver. This gives
+\[
+ J_{x,(t,y)}=\one[y=f(x,t)].
+\]
+The columns $(t,1)$ for $0\le t<M$ form a unit lower triangular matrix, so $J$ has rank $M$ over every field. A rank-$r$ matrix factors as $U I_r V$ with $U$ left-invertible and $V$ right-invertible. Applying these inverses recovers $I_r$, so monotonicity in both directions gives the matrix the same price as the wire $I_r$. At separation $\ell>0$ this price is $\ell\lgx r$ by~\cite{openai}. In particular $H(J)=\ell\lgx M$.
+
+Pad each leaf transcript with zeros to length $D$. The padded messages remain distinct by prefix freeness. Let $P_{x,m}$ indicate that $x$ produces message $m$, and let $Q_{m,(t,y)}$ indicate that the decoder returns $y$ given $m,t$. Set unused rows to zero. Correctness gives $J=PQ$ through a wire of dimension $2^D$. Thus $H(J)\le\ell D$ and $D\ge B=\lceil\lgx M\rceil$. Counting distinct rows gives the same bound.
+
+\subsection{What a receiver still needs}
+For a prefix cell $C$ and a fixed threshold $t$, let $J[C,t]$ retain only rows in $C$ and the two columns $(t,0),(t,1)$. Its rows are binary basis vectors. Its rank is two exactly when both answers remain possible, and one otherwise. Hence
+\[
+ \frac{\E_p H(J[C_d(X),T])}{\ell}=\Pr_p(L_A>d),\qquad
+ \E_p L_A=\frac{1}{\ell}\sum_{d=0}^{D-1}\E_p H(J[C_d(X),T]).
+\]
+The second identity sums the tail probabilities. We average prices of individual restricted matrices. The sender can keep transmitting after the receiver's task has price zero.
+
+\newpage
+\section{The cost of insisting on score order}
+Consider $M=8$. At height three the ordered tree must halve each interval. A request to resolve $(x,t)=(1,1)$ asks the receiver to rule out the score 0. A request for $(6,7)$ asks it to rule out 7. Neither is settled before the final bit in the balanced ordered tree.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.94\linewidth]{cuts.pdf}
+\caption{Two requests at opposite ends of the alphabet. The first two rows color scores by their first bit. In the middle row the cell containing 1 excludes 0 and the cell containing 6 excludes 7. The last row shows the four cells after two bits, labeled by their prefixes. Each can be completed with at most two further bits.}
+\label{fig:cuts}
+\end{figure}
+
+\begin{proposition}[Sharp cost at minimum height]\label{prop:gap}
+For $M=2^B$ the maximum of $\ord_B/\opt_B$ over laws with positive denominator is $B$.
+\end{proposition}
+\begin{proof}
+Write $\rho=\Pr(0<T<M)$. Every tree costs at least $\rho$ and every tree of height $B$ costs at most $B\rho$. Concentrate the law on $(1,1)$. At height $B$ the $M$ leaves fill every slot, forcing all ordered splits to halve. Scores 0 and 1 separate at bit $B$. An arbitrary first cell of size $M/2$ containing 1 and excluding 0 resolves the request at bit one. Both children admit completions of height $B-1$. Mixing in arbitrarily little uniform mass approaches the same ratio with full support by continuity of minima over finite sets.
+\end{proof}
+
+\paragraph{Why the gap is distributional.}
+For independent uniform $X,T$, the midpoint tree minimizes $\Pr(L>d)$ at every deadline even among unrestricted trees. A cell $C$ of size $m$ contributes
+\[
+ \frac{m(\max C-\min C)}{M(M+1)}\ \ge\ \frac{m(m-1)}{M(M+1)}.
+\]
+At depth $d$ there are at most $\min(2^d,M)$ cells. Convexity minimizes the sum of the lower bounds by using all available cells with sizes differing by at most one. Recursive halving attains these sizes with intervals at every level. For $M=2^B$, summing the tails gives $(2M-2-B)/(M+1)$ bits on average. A worst-case transcript can thus have unbounded length while the optimal expected read stays below two bits.
+
+\begin{proposition}[A residual factor of two]\label{prop:lower}
+For $M=2^B\ge8$ give equal mass to $(1,1)$ and $(M-2,M-1)$. Then $\opt_B=1$ and $\ord_{B+1}=2$.
+\end{proposition}
+\begin{proof}
+Split as in Figure~\ref{fig:cuts}, padding both groups to equal size with interior scores. An ordered tree can halve first and isolate the two extremes next. Conversely, if the first cut isolates 0, settling the opposite request by bit two would put $M-2$ scores below one two-bit prefix, exceeding its capacity $M/2$. The other end is symmetric. Thus either both lengths are at least two or one is at least three.
+\end{proof}
+
+\newpage
+\section{One extra bit suffices}
+We compare an arbitrary tree $A$ to an ordered tree of height $H=B+1$. The height of $A$ can be much larger. A \emph{boundary} $b\in\{1,\ldots,M-1\}$ separates scores below $b$ from scores at least $b$. An ordered tree exposes $b$ by level $k$ if no cell at that level straddles it.
+
+\begin{theorem}[Pointwise conversion]\label{thm:convert}
+For positive integer deadlines $k_1,\ldots,k_{\mathrm{height}(A)}$ satisfying
+\begin{equation}\label{eq:budget}
+ \sum_{d:\,k_d<H}2^{d-k_d}\le\tfrac12 ,
+\end{equation}
+there is an ordered tree $R$ of height at most $H$ such that, simultaneously for every pair,
+\[
+ L_A(x,t)=d>0\quad\Longrightarrow\quad L_R(x,t)\le\min(H,k_d).
+\]
+Zero-bit decisions are preserved. In particular $k_d=2d+1$ works for every $A$, giving $\ord_{B+1}\le 2\opt+\rho\le3\opt$.
+\end{theorem}
+\begin{proof}
+\emph{Step 1. Find a witness for every new answer.}
+When a node splits into children $S$ and $T'$ at depth $d$, request the two boundaries
+\[
+ b_-=\max(\min S,\min T'),\qquad b_+=1+\min(\max S,\max T')
+\]
+by level $k_d$. Each lies strictly inside the parent span. They may coincide. Across the entire level there are at most $2^d$ requests.
+
+Suppose the answer first becomes one at this split. The child containing $x$ has minimum at least $t$ while the parent minimum was smaller. Thus $x\ge b_-\ge t$. Exposing $b_-$ puts every remaining candidate for $x$ above or at $t$. For a newly certified zero, the child maximum is below $t$ while the parent maximum was at least $t$. Then $x<b_+\le t$. This proves the witness property even for children whose scores interleave.
+
+\emph{Step 2. Pack the deadlines.}
+For each boundary $b$ let $h_b$ be the earliest requested deadline capped at $H$, defaulting to $H$. Assign increasing integer positions to the scores by $z_0=0$ and
+\[
+ r_b=2^{H-h_b},\qquad z_b=r_b\big(\lfloor z_{b-1}/r_b\rfloor+1\big).
+\]
+Each increment is at most $r_b$. Charging one unit per gap and bounding the extra cost by every early request, even repeated ones, gives
+\[
+ z_{M-1}\le M-1+\sum_{d:\,k_d<H}2^d 2^{H-k_d}
+ \le M-1+2^{H-1}\le 2^H-1 .
+\]
+Read the $H$-bit binary representations of the positions from the leading bit. At depth $h_b$ the prefix blocks have width $r_b$. Since $z_b$ starts a block, no block crosses boundary $b$. Suppressing unary nodes in this ordered trie can only advance a decision. Finally $\sum_{d\ge1}2^{-d-1}=1/2$. Apply the conversion to a mean-optimal $A$ and average over positive decision lengths.
+\end{proof}
+
+\newpage
+\section{How expensive are the early decisions?}
+Theorem~\ref{thm:convert} gives a bound that scales with each individual read length. Other ways of allocating the same half-grid budget give smaller additive penalties for long reads.
+
+\begin{corollary}[Adaptive overhead]\label{cor:entropy}
+Assume $\rho>0$. Write $q_d=\Pr(L_A=d\mid L_A>0)$ for $d\ge1$, with Shannon entropy $\mathcal H(q)$ in bits. There exists an ordered tree of height $B+1$ with
+\[
+ \E L_R\le \E L_A+\rho\big(\mathcal H(q)+2\big).
+\]
+Independently of the law, there is also a single ordered tree of that height satisfying $L_R\le d+1+\lceil\lgx(d(d+1))\rceil$ whenever $L_A=d>0$.
+\end{corollary}
+\begin{proof}
+Choose $k_d=d+1+\lceil\lgx(1/q_d)\rceil$ where $q_d>0$ and $k_d=H$ otherwise. The contribution of level $d$ to~\eqref{eq:budget} is at most $q_d/2$. Deadlines need not be monotone because the witness is requested at the very split where the answer becomes certain. Average the guarantee, bounding rounding loss by one. For the second assertion allocate weights $1/(d(d+1))$ instead. Their infinite sum is one by telescoping.
+\end{proof}
+
+For example, if all nontrivial decisions in $A$ occur at a common depth $d$, the first construction gives at most $d+1$ bits on those requests. A pair of zero probability still gets a correct answer by $H$. These are existence statements relative to a possibly unknown comparator. We next compute the best ordered tree directly from the law.
+
+\subsection{From comparisons to weighted pairs}
+Use half-open score intervals $[i,j)$. For an internal threshold $1\le t<M$, encode the request by the unordered pair
+\[
+ \{x,w(x,t)\},\qquad w(x,t)=
+ \begin{cases}t-1&x\ge t,\\ t&x<t.\end{cases}
+\]
+In an interval containing $x$, the comparison is unresolved exactly while the other endpoint is present. For instance, if $x\ge t$, any possible score below $t$ forces $t-1$ to be present by contiguity. This argument would fail for a general subset. Thus in an ordered tree $L$ equals one plus the depth of the lowest common ancestor of the pair, with the root at depth zero.
+
+Let $W(i,j)$ denote the total weight of pairs contained in $[i,j)$. Equivalently,
+\begin{equation}\label{eq:rectangle}
+ W(i,j)=\sum_{i\le x<j}\ \sum_{i<t<j}p(x,t).
+\end{equation}
+Each internal node charges exactly the queries that still need another bit. Summing $W$ over all internal nodes gives the mean decision length by exchanging the sums over nodes and queries. In fact we can realize any nonnegative pair weights up to normalization by placing, for $a<b$, the weight of $\{a,b\}$ on $(x,t)=(a,b)$. This formulation makes clear why leaf frequencies alone cannot specify the objective.
+
+\paragraph{An example of a node charge.}
+Take a cell $[2,6)$ and score 4. Threshold 2 costs nothing at this node because all remaining scores are at least 2. Threshold 5 contributes the weight of $(4,5)$ because 5 is still possible. A cut before 5 resolves this request even though three candidates for the score remain. In the tensor interpretation the restricted matrix has just dropped from rank two to rank one.
+
+\newpage
+\section{Computing the optimal ordered tree}
+Let $F_d(i,j)$ be the minimum sum of node charges for $[i,j)$ with $d$ remaining bits. Use zero on intervals of length zero or one, and infinity on lengths greater than $2^d$. For $2\le j-i\le 2^d$, put $h=2^{d-1}$. Splitting the interval at $k$ gives
+\begin{equation}\label{eq:dp}
+ F_d(i,j)=W(i,j)+\min_{\max(i+1,j-h)\le k\le\min(j-1,i+h)}
+ \{F_{d-1}(i,k)+F_{d-1}(k,j)\}.
+\end{equation}
+The root charges $W(i,j)$ regardless of the cut. Each child can hold at most $h$ leaves, giving the stated range. For a fixed cut, replacing either subtree by its optimum preserves feasibility and cannot increase the cost. Conversely, joining the two optimal subtrees attains the displayed cost. A two-dimensional prefix sum evaluates~\eqref{eq:rectangle} in constant time. The issue is how many splits to try.
+
+\begin{lemma}[Monge property]\label{lem:monge}
+For $a\le b\le c\le e$ and every $d$,
+\[
+ F_d(a,c)+F_d(b,e)\le F_d(a,e)+F_d(b,c).
+\]
+\end{lemma}
+\begin{proof}
+For $W$ the right side minus the left counts the weight of pairs with one endpoint in $[a,b)$ and the other in $[c,e)$. For $F_0$ the assertion is immediate. In the induction step allow $k=i$ or $j$ in the minimum, retaining the child capacity bounds. This extended recurrence also holds on empty intervals and singletons. A redundant root has cost $W(i,j)+F_{d-1}(i,j)$ and cannot improve on the optimum since removing it yields a feasible tree at no greater cost.
+
+Write $G=F_{d-1}$ and suppose the right side is finite. Let $u,v$ minimize the extended recurrence on $[a,e)$ and $[b,c)$ respectively. Try $\min(u,v)$ on $[a,c)$ and $\max(u,v)$ on $[b,e)$. For $u\le v$ the left-child terms stay fixed and the right-child terms satisfy
+$G(u,c)+G(v,e)\le G(u,e)+G(v,c)$.
+For $u>v$ the right-child terms stay fixed and
+$G(a,v)+G(b,u)\le G(a,u)+G(b,v)$.
+The inequalities follow by induction and ensure feasibility. Adding the inequality for $W$ completes the proof.
+\end{proof}
+
+\begin{theorem}[Exact algorithm]\label{thm:time}
+For $D=B+s$, $s\ge0$, an optimal ordered tree can be constructed in $O((1+s)M^2)$ time and space. At $s=1$ this gives a quadratic-time factor-three approximation to the unrestricted mean with no height constraint on the comparator.
+\end{theorem}
+\begin{proof}
+Assume unit-cost arithmetic on weights and sums. Let $K(i,j)$ be the leftmost optimal proper cut at a fixed layer $d$. Then for $j-i\ge3$,
+\[
+ K(i,j-1)\le K(i,j)\le K(i+1,j).
+\]
+For the first inequality suppose the longer interval chooses $u$ smaller than the shorter interval's $v$. Both cuts are feasible for both intervals. The difference in split costs of $u$ minus $v$ is nondecreasing in the right endpoint by Lemma~\ref{lem:monge} on the right children. It was strictly positive on the shorter interval by leftmost tie breaking, a contradiction.
+
+For the second inequality, if $K(i+1,j)=u<v=K(i,j)$, the left children satisfy $G(i,u)-G(i,v)\le G(i+1,u)-G(i+1,v)$, with $G=F_{d-1}$. Again both cuts fit by the endpoints in~\eqref{eq:dp}.
+
+Process each layer by increasing width $w$. Width two has a single cut. For greater widths intersect the feasible range in~\eqref{eq:dp} with the two neighboring cut bounds. At fixed width the total search length is at most
+\[
+ \sum_{i=0}^{M-w}\big(1+K(i+1,i+w)-K(i,i+w-1)\big)\le 2M
+\]
+by telescoping. Store only widths up to $\min(M,2^d)$. Their sum over layers is $O((1+s)M)$ by summing a geometric series up to $B$. Save all selected cuts for reconstruction, retaining costs for two successive layers. Theorem~\ref{thm:convert} gives the comparison guarantee.
+\end{proof}
+
+\section{Checks and split classification}
+We tested the conversion on all 11,464 full binary trees with two through seven distinctly labeled leaves up to sibling swaps and 192 random larger trees. For every score and threshold we checked the claimed lengths using $2d+1$, the telescoping schedule of Corollary~\ref{cor:entropy} and equal weight per depth. On 290 random tables of sizes two through ten the accelerated optimizer matched exhaustive ordered search. At 1,024 scores and height 11, it tested 3,796,576 cuts on a dense integer table, versus 383,478,711 for a full feasible scan of the same states. The latter count is computed from the feasible ranges. These counts measure candidate evaluations. They do not measure wall-clock speedup.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.99\linewidth]{performance.pdf}
+\caption{Left, split evaluations with one extra bit on dense tables with entries sampled uniformly from 0 through 99. Right, fractions of exact comparisons certified by each deadline on the 10,000 MNIST test images. Parentheses indicate the maximum depth. Greedy leads slightly at one bit but falls behind at two.}
+\label{fig:perf}
+\end{figure}
+
+\paragraph{Protocol.}
+We split a fitted logistic score into the top half of the image ($a$) and the remaining rows plus intercept ($-b$). With $\alpha$ the fitting minimum of $a$ and $\Delta$ its fitting range divided by 63, round $(a-\alpha)/\Delta$ to the nearest integer and clip to $[0,63]$ for $X$. Round $(b-\alpha)/\Delta$ upward and clip to $[0,64]$ for $T$. Trees use only the calibration histogram. Greedy minimizes the next unresolved mass subject to capacity, breaking ties toward the midpoint then left. The exact solver always takes the leftmost minimizer. Different choices among tied cuts preserve the calibration objective but can change held-out decision lengths.
+
+\paragraph{Fitting details.}
+Pixels are divided by 16 for digits and 255 for MNIST. We use scikit-learn 1.6.1 logistic regression with default regularization and a 500-iteration cap. For digits, seeds 0 through 9 drive two unstratified half splits using the same seed within each run. We compare calibration costs with a full split search for every fitted law. Quantization changes 0.18\%, 0.82\% and 0.53\% of floating-point predictions in Table~\ref{tab:data} order.
+
+\newpage
+\begin{table}[ht]
+\centering
+\caption{Mean bits read on held-out examples. $G$ and $F$ denote greedy and exact calibration optimization. The last column counts comparisons needing bit seven under $F_7$.}
+\label{tab:data}
+\begin{tabular}{lrrrrrr}
+\toprule
+Task & Binary & $G_7$ & $F_7$ & $G_8$ & $F_8$ & $L_{F_7}>6$\\
+\midrule
+Digits $\ge 5$ & 1.845 & 1.618 & 1.618 & 1.610 & 1.609 & 7/4,500\\
+MNIST $\ge 5$ & 2.592 & 2.000 & 1.910 & 1.861 & 1.834 & 16/10,000\\
+MNIST odd & 2.320 & 1.660 & 1.653 & 1.625 & 1.625 & 17/10,000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For scikit-learn digits~\cite{digits} we average ten overlapping 898/449/450 fit/calibration/test splits. For MNIST~\cite{mnist} we fit on the first 50,000 training images, calibrate on the remaining 10,000 and use the standard test set. Allowing the seventh bit saves 12.3--28.8\% in mean read length versus binary order. Greedy nearly matches the optimum on two tasks. On MNIST $\ge5$ the exact method settles 74.50\% by bit two versus 69.92\% for greedy and 54.65\% for binary order. All trees reproduce the same quantized classifier. Its test accuracies in table order are 89.47\%, 86.99\% and 90.22\%. These are descriptive results on three tasks. The guarantee is for the calibration law. Held-out performance can differ.
+
+\section{Relation to earlier work and limits}
+Coding for computing~\cite{or} studies function recovery with receiver side information. Distributed quantization~\cite{hanna} optimizes classification with communication constraints. Here a single progressive message must permit exact recovery on all pairs. We optimize the read prefix. Even a receiver that sees only a short prefix must be correct for every score consistent with it. The stopping depth can therefore vary across receivers reading the same message.
+
+Height-limited alphabetic coding~\cite{alp} charges leaf depths. Search-tree restructuring~\cite{evans} preserves an existing order. Our input tree may group interleaving scores, and a comparison can finish well before its leaf. The boundary construction transfers those early answers to an ordered tree. The optimizer uses the classical quadrangle-inequality method~\cite{yao} with the crossing-pair identity and the sum of feasible widths. Is the factor of two in Proposition~\ref{prop:lower} the worst possible at height $B+1$?
+
+\begin{thebibliography}{8}
+\footnotesize
+\setlength{\itemsep}{1pt}
+\bibitem{openai} OpenAI. \sref{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{Euclidean geometry in the asymptotic spectrum of tensors}. OpenAI Math Release, Nov.~24, 2026.
+\bibitem{digits} E. Alpaydin and C. Kaynak. \sref{https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html}{Optical Recognition of Handwritten Digits}. UCI, 1998. Scikit-learn subset.
+\bibitem{mnist} Y. LeCun and C. Cortes. \sref{https://keras.io/2/api/datasets/mnist/}{MNIST handwritten digits}. Keras distribution.
+\bibitem{or} A. Orlitsky and J. R. Roche. \sref{https://doi.org/10.1109/18.915643}{Coding for computing}. IEEE Trans. Inf. Theory 47(3), 2001.
+\bibitem{hanna} O. A. Hanna, Y. H. Ezzeldin, T. Sadjadpour, C. Fragouli and S. Diggavi. \sref{https://arxiv.org/abs/1911.00216}{On distributed quantization for classification}. arXiv:1911.00216, 2019.
+\bibitem{alp} L. L. Larmore and T. M. Przytycka. \sref{https://doi.org/10.1137/S0097539792231167}{A fast algorithm for optimum height-limited alphabetic binary trees}. SIAM J. Comput., 1994.
+\bibitem{evans} W. S. Evans and D. G. Kirkpatrick. \sref{https://dblp.org/rec/conf/soda/EvansK00.html}{Restructuring ordered binary trees}. SODA, 477--486, 2000.
+\bibitem{yao} F. F. Yao. \sref{https://doi.org/10.1145/800141.804691}{Efficient dynamic programming using quadrangle inequalities}. STOC, 429--435, 1980.
+\end{thebibliography}
+\end{document}
