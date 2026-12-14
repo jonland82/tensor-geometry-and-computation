@@ -110,7 +110,7 @@ footer {padding:38px 0;border-top:1px solid var(--line)}
  .lede {max-width:56%}
  figure {max-width:550px;width:100%;margin:auto}
  .paper {grid-template-columns:36px 1fr;gap:16px}
- .links {grid-column:2;flex-direction:row;gap:24px}
+ .links {grid-column:2;flex-flow:row wrap;gap:10px 24px}
 }
 @media (max-width:660px) {
  .wrap {width:88%}

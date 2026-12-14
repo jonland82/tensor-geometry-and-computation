@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tensor Geometry &amp; Computation — J. R. Landers</title>
   <meta name="author" content="J. R. Landers">
-  <meta name="description" content="Six manuscripts by J. R. Landers trace two paths from OpenAI’s Euclidean tensor geometry to Maxwell waves, reliable communication and progressive inference.">
+  <meta name="description" content="Explore seven papers by J. R. Landers on tensor geometry, Maxwell waves, reliable communication and progressive inference in an interactive 3D research map.">
   <meta name="keywords" content="tensor geometry, asymptotic spectrum of tensors, OpenAI mathematics, reversible computation, propagation bounds, Maxwell equations, speed of light, lattice walks, mathematical physics, progressive inference, machine learning, J. R. Landers">
   <meta name="theme-color" content="#06080c">
   <meta property="og:title" content="Tensor Geometry &amp; Computation — J. R. Landers">
-  <meta property="og:description" content="When can a receiver decide? Six papers, eight experiments and an interactive wavefront.">
+  <meta property="og:description" content="When can a receiver decide? Explore seven papers, a 3D research map and an interactive wavefront.">
   <meta property="og:image" content="https://jonland82.github.io/tensor-geometry-and-computation/assets/eclipse.webp">
   <meta property="og:url" content="https://jonland82.github.io/tensor-geometry-and-computation/">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://jonland82.github.io/tensor-geometry-and-computation/">
   <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=7">
   <link rel="preload" href="assets/eclipse.webp" as="image">
   <script>window.MathJax={svg:{fontCache:'local'},options:{enableMenu:false}};</script>
   <script defer src="assets/slices.js"></script>
@@ -32,6 +32,7 @@
   <header class="wrap">
     <a href="#top" class="brand"><img src="assets/mark.svg" alt="" width="36" height="36">J. R. Landers</a>
     <nav aria-label="Research">
+      <a href="paper-explorer/">Paper Explorer</a>
       <a href="#latest">Wavefront</a>
       <a href="#manuscripts">Manuscripts</a>
       <a href="#experiments">Experiments</a>
@@ -45,12 +46,12 @@
         <p class="eyebrow">Mathematical physics &amp; algorithms</p>
         <h1 id="title">Tensor Geometry<br><em>&amp;</em> Computation</h1>
         <div class="lede">
-          <p>When does a signal carry enough information to act on? Six papers trace the path from the geometric cost of a bit to a machine learning experiment on a reversible lattice.</p>
-          <p>The first two papers use <a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf">OpenAI’s Euclidean tensor price theorem</a> to relate communication cost to distance. That connection inspires the later work on waves, algorithms and machine learning.</p>
+          <p>When does a signal carry enough information to act on? Seven papers trace this question from the geometric cost of a bit to Maxwell waves, machine learning and algorithms for early decisions.</p>
+          <p>The first two papers use <a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf">OpenAI’s Euclidean tensor price theorem</a> to relate communication cost to distance. Paper VII returns to that theorem to measure what a receiver still needs after reading part of a message.</p>
         </div>
         <div class="actions">
-          <a class="button" href="#manuscripts">Explore the six papers<svg aria-hidden="true"><use href="#down"/></svg></a>
-          <a href="manuscripts/06-learned-communication/learned_communication.pdf">Read the latest draft<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="button" href="paper-explorer/">Open 3D Paper Explorer<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="#manuscripts">Browse all seven papers<svg aria-hidden="true"><use href="#down"/></svg></a>
         </div>
       </div>
     </section>
@@ -105,9 +106,9 @@
     </aside>
     <section class="wrap section" id="manuscripts" aria-labelledby="series-title">
       <p class="eyebrow">The research series</p>
-      <h2 id="series-title">How the six papers fit together</h2>
-      <p class="origin"><a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf">OpenAI’s Euclidean tensor price theorem</a> assigns a one-bit wire a price equal to the distance between its endpoints. Papers I and II use the theorem directly. The research then follows two paths.</p>
-      <div class="paths" role="group" aria-label="Reading paths through the six papers">
+      <h2 id="series-title">How the seven papers fit together</h2>
+      <p class="origin">A one-bit wire has a geometric price equal to the distance between its endpoints. Follow the two paths below or use the <a href="paper-explorer/">3D Paper Explorer</a> to compare equations, semantic similarity and links to the literature.</p>
+      <div class="paths" role="group" aria-label="Reading paths through the seven papers">
         <div>
           <h3>Foundation</h3>
           <p><a href="#paper-1">I · Conservation</a> → <a href="#paper-2">II · Speed limits</a></p>
@@ -118,31 +119,33 @@
           <span>Paper III adds a reversible lattice rule to the links in II. Papers IV and VI ask when a noisy receiver can use the resulting signal.</span></p>
         </div>
         <div>
-          <h3>Algorithm</h3>
-          <p><a href="#paper-1">I · Deadlines</a> → <a href="#paper-5">V · Progressive inference</a>
-          <span>Paper V returns to the deadline question in the extended first paper. Its algorithm works independently of the lattice and the general tensor price theorem.</span></p>
+          <h3>Algorithms</h3>
+          <p><a href="#paper-1">I · Deadlines</a> → <a href="#paper-5">V · Progressive inference</a> → <a href="#paper-7">VII · Ordered comparison</a>
+          <span>Paper V asks which score bits a receiver needs first. Paper VII connects the probability of needing another bit to the geometric price of the remaining comparison.</span></p>
         </div>
       </div>
       <article class="paper" id="paper-1">
         <span class="roman">I</span>
-        <div><h3><a href="manuscripts/01-geometric-conservation/geometric_conservation.pdf">What Does a Reversible Computation Conserve?</a></h3>
-        <p>Reversible operations within fixed sites preserve geometric price. The extended paper shows why copying a string can take longer than reporting its parity, even across the same distance.</p></div>
+        <div><h3><a href="manuscripts/01-geometric-conservation/geometric_conservation_extended.pdf">What Does a Reversible Computation Conserve?</a></h3>
+        <p>Reversible operations within fixed sites preserve geometric price. A deadline reveals why copying a string can take longer than reporting its parity, even across the same distance.</p></div>
         <div class="links">
-          <a href="manuscripts/01-geometric-conservation/geometric_conservation.pdf">Paper <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a href="manuscripts/01-geometric-conservation/geometric_conservation_extended.pdf">Extended PDF <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="manuscripts/01-geometric-conservation/geometric_conservation_extended.pdf">Paper <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="manuscripts/01-geometric-conservation/geometric_conservation_extended.tex">LaTeX <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </article>
       <article class="paper" id="paper-2">
         <span class="roman">II</span>
         <div><h3><a href="manuscripts/02-computational-speed-limit/computational_speed_limit.pdf">Can Computational Constraints Give Rise to a Universal Speed Limit?</a></h3>
         <p>Local records expose how far a gate reaches. A price budget limits that reach and a clock turns it into a speed. The paper asks when observers in motion would agree on the limit.</p></div>
-        <div class="links"><a href="manuscripts/02-computational-speed-limit/computational_speed_limit.pdf">Paper <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        <div class="links"><a href="manuscripts/02-computational-speed-limit/computational_speed_limit.pdf">Paper <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="manuscripts/02-computational-speed-limit/computational_speed_limit.tex">LaTeX <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
       </article>
       <article class="paper" id="paper-3">
         <span class="roman">III</span>
         <div><h3><a href="manuscripts/03-computational-light/computational_light.pdf">Can Tensor Geometry Determine the Speed of Light?</a></h3>
         <p>A twelve-channel lattice walk recovers Maxwell waves in the continuum limit. Its exact spectrum explains how a faint response can outrun the transport of a persistent fraction of the pulse.</p></div>
         <div class="links"><a href="manuscripts/03-computational-light/computational_light.pdf">Paper <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="manuscripts/03-computational-light/computational_light.tex">LaTeX <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <a href="https://github.com/jonland82/tensor-geometry-and-computation/tree/master/manuscripts/03-computational-light">Discussion <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
       </article>
       <article class="paper" id="paper-4">
@@ -166,11 +169,20 @@
         <div class="links"><a href="manuscripts/06-learned-communication/learned_communication.pdf">Draft PDF <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <a href="manuscripts/06-learned-communication/learned_communication.tex">LaTeX <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
       </article>
+      <article class="paper" id="paper-7">
+        <span class="roman">VII</span>
+        <div><h3><a href="manuscripts/07-initial-algorithm-exploration/potential-submission.pdf">One Extra Bit for Ordered Progressive Comparison</a></h3>
+        <p>Allowing one extra bit of maximum depth keeps the best ordered tree within a factor of three of the best unrestricted mean. On a split MNIST task, the receiver read 1.91 bits on average, down from 2.59 with binary order.</p></div>
+        <div class="links"><a href="manuscripts/07-initial-algorithm-exploration/potential-submission.pdf">Draft PDF <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="manuscripts/07-initial-algorithm-exploration/potential-submission.tex">LaTeX <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="paper-explorer/#7">Explore VII <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </article>
     </section>
     <section class="wrap section experiments" id="experiments" aria-labelledby="experiment-title">
       <div><p class="eyebrow">Reproducible research</p>
-      <h2 id="experiment-title">Eight experiments</h2></div>
+      <h2 id="experiment-title">Experiments</h2></div>
       <div><p>Start with the gate census, network schedules, approximation error, propagation geometry and Maxwell walk. Then test reliable readout, compare decision trees and send handwritten digit predictions through the walk.</p>
+      <p class="note">Paper VII includes <a class="textlink" href="https://github.com/jonland82/tensor-geometry-and-computation/tree/master/manuscripts/07-initial-algorithm-exploration">standalone algorithm benchmarks <svg aria-hidden="true"><use href="#arrow"/></svg></a>.</p>
       <div class="actions"><a class="button" href="https://github.com/jonland82/tensor-geometry-and-computation/tree/master/experiments">Browse experiments <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       <a href="experiments/plots/13_learned_walk.png">MNIST results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
     </section>

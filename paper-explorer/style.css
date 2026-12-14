@@ -13,6 +13,9 @@ header{padding:0 26px;gap:13px;background:#0d1420;border-bottom:1px solid var(--
 h1,h2,h3,p{margin:0}
 h1{font-size:20px;letter-spacing:-.6px;font-weight:650}
 .collection{border-left:1px solid #364151;margin-left:7px;padding-left:20px;font-size:15px;color:var(--muted)}
+header nav{display:flex;gap:6px;font-size:14px;color:#bccbdb}
+header nav a{height:36px;padding:0 8px;border-radius:7px}
+header nav a:hover{background:#202e41}
 #search,.framed,#filter,.segmented,#tools,.icon#share{background:#111c2bed;border:1px solid #304055;border-radius:10px}
 #search{margin-left:auto;padding:8px 11px;gap:11px;min-width:238px;font-size:14px;color:var(--muted);background:#0a111e}
 kbd{margin-left:auto;border:1px solid #354355;border-radius:4px;padding:0 6px;font:13px/18px var(--mono)}
@@ -145,6 +148,7 @@ dialog p{margin:12px 0}
 .comparison p{margin:8px 0}
 #grip{display:none}
 @media(max-width:1100px){
+  .collection{display:none}
   #key{display:none}
   #legend{gap:4px 10px;font-size:11px;right:165px;left:16px}
   #guide{left:16px}
@@ -162,7 +166,7 @@ dialog p{margin:12px 0}
   h1{font-size:17px}
   header img{width:32px}
   #search{min-width:34px;border:0;background:none;padding:6px}
-  #search span,kbd,.collection,#guide{display:none}
+  #search span,kbd,#guide{display:none}
   main{grid-template-columns:1fr;grid-template-rows:55% 45%}
   main.reading{grid-template-rows:26% 74%}
   main.wide{grid-template-rows:100%}
@@ -197,6 +201,8 @@ dialog p{margin:12px 0}
   .reading #scene{opacity:.45}
 }
 @media(max-width:580px){
+  header nav span{display:none}
+  header nav{gap:2px}
   .comparison{grid-template-columns:1fr;gap:0}
   dialog{padding:17px}
   .node span{font-size:11px}
@@ -207,6 +213,7 @@ dialog p{margin:12px 0}
   #filter svg{display:none}
 }
 @media(max-width:360px){
+  header{padding:0 6px;gap:3px}
   .segmented svg{display:none}
   #legend{right:145px}
   .grid button{font-size:10px}

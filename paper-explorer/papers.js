@@ -122,7 +122,7 @@ const papers = [
 {
   id:'7', label:'Ordered comparison', group:2, pos:[.777,.67,.21],
   title:'One Extra Bit for Ordered Progressive Comparison',
-  file:'07-potential-submission/potential-submission',
+  file:'07-initial-algorithm-exploration/potential-submission',
   tags:['Decision trees','Tensor prices','Thresholds'],
   intro:'Keeping scores in order can make a receiver wait. Allowing one extra bit of maximum depth gives an ordered tree a guarantee against any unrestricted tree.',
   findings:[
