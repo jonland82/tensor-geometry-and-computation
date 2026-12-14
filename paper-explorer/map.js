@@ -3,7 +3,8 @@ function researchMap(nodes, select, preview, compare) {
   const scene = document.querySelector('#scene'), canvas = scene.querySelector('canvas');
   const ctx = canvas.getContext('2d'), markers = document.querySelector('#markers');
   const orbit = document.querySelector('#orbit'), tip = document.querySelector('#hint');
-  let yaw=0, pitch=0, zoom=1, panX=0, panY=0, w=0, h=0, unit, frame, lastTime;
+  const defaultZoom = 0.9;
+  let yaw=0, pitch=0, zoom=defaultZoom, panX=0, panY=0, w=0, h=0, unit, frame, lastTime;
   let selection, visible=[], lines=[], hovered, hoveredLine, spin=false, moved=false, pinched=false;
   const fingers = new Map();
   const clamp = (n,a,b)=>Math.min(b,Math.max(a,n));
@@ -243,7 +244,7 @@ function researchMap(nodes, select, preview, compare) {
     const old=zoom;zoom=clamp(zoom*factor,.52,3.1);
     panX*=zoom/old;panY*=zoom/old;invalidate();
   }
-  function reset(){auto(false);zoom=1;yaw=pitch=panX=panY=0;invalidate()}
+  function reset(){auto(false);zoom=defaultZoom;yaw=pitch=panX=panY=0;invalidate()}
   function locate(n){
     if(!w||!h){reset();return}
     const p=point(n);
