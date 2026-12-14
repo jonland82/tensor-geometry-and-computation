@@ -1,0 +1,110 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Speed of a Decision},pdfauthor={J. R. Landers}}
+\graphicspath{{experiments/plots/}{../../experiments/plots/}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The Speed of a Decision\par}
+\vspace{7pt}
+{\large Energy, distance and reliable readout in a reversible Maxwell walk\par}
+\vspace{6pt}
+J. R. Landers\quad $\cdot$\quad Research draft\quad $\cdot$\quad December 13, 2026
+\end{center}
+
+\begin{abstract}
+A reversible lattice pulse can reach a detector before its continuum wavefront. How much energy makes the early trace useful? For a single launch with bounded additive readout error, we obtain an exact binary decision criterion and a sharp asymptotic threshold. In lattice units the outermost face diagonal costs energy proportional to $4^n$ at tick $n$. Every fixed speed above $1/2$ requires exponential energy, even with access to the whole exterior history. At speeds approaching $1/2$, suitably placed single detectors suffice with polynomial energy. At fixed energy, however, a single distant site eventually fails at every tick. These statements distinguish the effects of signal spreading, receiver size and noise.
+\end{abstract}
+
+\section{One bit at a specified site}
+Consider the minimal walk of \cite{walk} on $\Z^3$. Each link direction $d\in\{\pm e_i\}_{i=1}^3$ carries the two real coordinates in $d^\perp$. With $T_d=I-dd^\top$ define
+\[
+ (W(P,Q))_d=(T_dP-d\times Q)/2,\qquad
+ C=2WW^\top-I,\qquad U(p)=\operatorname{diag}_d(e^{-ip\cdot d}I_2)C .
+\]
+Here $W^\top W=I$ by pairing opposite directions. One tick reflects locally and then shifts each pair along its link. Write $G_n(x)$ for the coefficient of $e^{-ip\cdot x}$ in $U(p)^n$. A launch $u$ at zero gives field $G_n(x)u$ and total squared norm $\norm{u}^2$, our energy. We read classical amplitudes passively. No further launches or boundary reflections occur.
+
+For a linear observation $A$ of the launch (for example $G_n(x)$), the receiver sees $Au+e$, $\norm e\le\epsilon$, with $\epsilon>0$. The two possible launches each have energy at most $E$. The error guarantee is worst case, with Euclidean norms throughout.
+
+\begin{proposition}[Decision test]
+A zero-error binary code exists exactly when $\sqrt E\,\norm A_{\rm op}>\epsilon$. For independent adversarial error balls of radius $\epsilon$ at each of finitely many observation times, replace $\norm A_{\rm op}$ by $\max_j\norm{A_j}_{\rm op}$.
+\end{proposition}
+\begin{proof}
+Two closed balls intersect exactly when their centers are at most $2\epsilon$ apart. Separation is at most $2\sqrt E\,\norm A_{\rm op}$ and opposite multiples of a top right singular vector attain it. For a product of balls, intersection requires intersection in each coordinate. Optimize the launch for the best coordinate.
+\end{proof}
+
+For a fixed unit launch direction $v$, the same test uses $\norm{Av}$. For a scalar score $s$ transmitted as $sv$, write $g=Av\ne0$. Then $\hat s=g^\top y/\norm g^2$ has error at most $\epsilon/\norm g$. A receiver with local score $b$ can safely output the sign of $s+b$ when $|\hat s+b|>\epsilon/\norm g$. Intersecting score intervals across observations preserves the guarantee. A sufficient condition for success for every error is a true margin greater than $2\epsilon/\norm g$.
+
+\section{The price of first arrival}
+For even $n$, set $x=(n/2,n/2,0)$. Every contributing path alternates positive first and second axes since the same-axis collision blocks vanish. On perpendicular turns each block is half an isometry \cite{walk}. After the first reflection, two orthogonal outgoing planes feed two paths ending in distinct planes. Thus the four nonzero singular values are all $2^{1-n}$ and
+\[
+ \inf E_{\rm first}=\epsilon^2 4^{n-1}.
+\]
+Equality gives touching balls. The energy exponent concerns a single launch and the specified site. It does not follow from the distance charged for transmitting a register.
+
+\begin{center}
+\includegraphics[width=\linewidth]{11_decision_speed.png}
+\end{center}
+\noindent
+For $v=C^\top e_1$ in channel order $+x,+y,+z,-x,-y,-z$ (two coordinates each), $E=1$ and $\epsilon=10^{-3}$, the gains at $(6,6,0)$ are $0.0004883$, $0.0049314$ and $0.0182380$ at ticks 12, 14 and 16. The first reliable decision is at 14, before the continuum arrival at $12\sqrt 2$. Odd ticks vanish by parity. The drop at tick 18 illustrates the value of memory. The upper curve on the left may choose a different launch at each tick.
+
+\section{A uniform bound outside the wave cone}
+General exponential estimates for translation invariant lattice dynamics use complex momentum \cite{tails}. We give the argument for this walk to address degeneracies and bounds uniform over launches. From the dispersion and transport theorems of \cite{walk} we use the following facts:
+\begin{itemize}
+\item The phases are flat at $0,\pi$ or satisfy $\cos^2\theta=f$, where
+$f=(1+\sum_{i<j}\cos p_i\cos p_j)/4$. On $0<f<1$ the gradients have norm at most $1/2$.
+\item For any unit direction $w$ and any open ball about $w/2$, some unit point launch has a positive limiting lower energy fraction in that velocity ball. For each fixed launch the weak limit of $x/n$ is the sum of band velocity distributions with density weights $\norm{P_b(p)u}^2$ in normalized momentum measure, with $P_b$ the band projectors.
+\end{itemize}
+
+\begin{theorem}[Exterior history]
+For each $s>1/2$ there are $B,c>0$ such that for every $n\ge1$,
+\[
+ \sum_{j=0}^n\sum_{|x|\ge sn}\norm{G_j(x)u}^2
+ \le B e^{-cn}\norm u^2 .
+\]
+\end{theorem}
+\begin{proof}
+Fix a unit vector $w$ and let $D$ be diagonal with entries $w\cdot d$. Every unit eigenvector $v$ of $U(p)$ satisfies $|v^*Dv|\le1/2$. Indeed, on a real line $p+tw$ the phase branches obtained from $\arccos\sqrt f$ and its reflections are $1/2$-Lipschitz. The derivative estimate extends across isolated exceptional points by continuity, and if $f$ is identically zero or one on the line all phases are constant. On an eigenspace with projection $P$ and eigenvalue $z$, the first order splitting of $e^{-itD}U(p)$ is given by $-izPDP$ restricted to that space. To see this, split off the orthogonal complement in the characteristic determinant at $z+t\lambda$. Its diagonal block is invertible near $t=0$, and the two off-diagonal blocks contribute only $O(t^2)$ to the Schur complement. Dividing by $t$ in the reduced matrix gives the stated first order roots by continuity. Hence all eigenvalues of the compression lie in $[-1/2,1/2]$.
+
+For any $b>1/2$ and all sufficiently small $h>0$, the spectral radius of $e^{hD}U(p)$ is at most $e^{hb}$ uniformly in $p$. Otherwise take a violating sequence $h\downarrow0$ and pass to convergent momenta and normalized eigenvectors. The limiting vector is an eigenvector of the untilted unitary. Taking squared norms in the tilted eigenvalue equation gives
+$|\lambda|^2=1+2h(Uv)^*D(Uv)+O(h^2)$, contradicting the compression bound in the limit.
+
+Choose $1/2<b<b'<s$. Fix such a tilt. On $|z|=e^{hb'}$ the resolvents are uniformly bounded by compactness. The matrix Cauchy integral gives $\norm{(e^{hD}U(p))^j}_{\rm op}\le K e^{hb'j}$. Parseval bounds the squared field weighted by $e^{2hw\cdot x}$ by $K^2e^{2hb'j}\norm u^2$. Choose $b'<b''<s$. A finite set of directions covers $|x|\ge sn$ by half spaces $w\cdot x\ge b''n$. Sum their estimates for $j\le n$, taking a common sufficiently small tilt. The factor $n+1$ is absorbed by decreasing the positive exponent.
+\end{proof}
+
+\section{What size receiver is needed?}
+\begin{theorem}[Energy and aperture]
+For a fixed positive error radius the following statements hold.
+\begin{enumerate}
+\item Even observing the stacked exterior history of the preceding theorem with one Euclidean error ball requires exponential launch energy for a reliable bit.
+\item For each direction and every fixed velocity neighborhood of $w/2$, a receiver collecting that neighborhood at tick $n$ can succeed with bounded energy for all sufficiently large $n$. Some individual site there suffices with $O(n^3)$ energy.
+\item For one site at distance tending to infinity, bounded energy fails uniformly over all observation ticks, even with a separate bounded error at each tick.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The first assertion follows by the decision test. For the second, take the positive mass launch above and use opposite signs. There are at most $(2n+1)^3$ reachable sites. At least one carries that mass divided by this count.
+
+For the third, separate the two flat spectral projections from the dispersive part. Their Fourier coefficients vanish at spatial infinity by the Riemann--Lebesgue lemma, uniformly in time since only signs change. For each coordinate launch, the dispersive part alone has an atomless velocity limit. Indeed the same Fourier weak-limit argument as in \cite{walk} applies after removing the flat projections: for momentum shifts of order $1/n$ the off-band projector products tend to zero almost everywhere and the diagonal terms give the phase gradients by dominated convergence. No gradient can equal a constant vector on a positive-measure set. Otherwise real analyticity on a component of $0<f<1$ makes the phase affine on an open ball. Analytic continuation would give $f(p)=\cos^2(a\cdot p+b)$ everywhere, impossible since $f$ has several nonparallel Fourier frequencies. Exceptional momenta have measure zero.
+
+If a dispersive site mass stayed positive along a sequence of distant sites and ticks tending to infinity with bounded velocity, take a convergent velocity subsequence. Every closed ball about its limit would have positive limiting mass bounded below by the same constant, a contradiction. For the full field only $|x|\le n$ matters by finite range. Applying the argument to the twelve columns gives operator norm decay, and the product-ball test concludes.
+\end{proof}
+
+Thus $a/(2\tau)$ is a sharp supremal asymptotic speed with subexponential energy and selectable sites: shrink the neighborhoods along a subsequence, taking $n$ large enough to absorb each constant into $n^4$. Fixed energy with a growing aperture has the same supremum. A fixed finite aperture with fixed energy loses the bit altogether at long distances. The $n^3$ estimate is sufficient, with no matching lower exponent claimed. The conclusions concern this grid and its chosen tick. They supply no identification with vacuum light speed.
+
+\paragraph{Reproduction.}
+Run \texttt{python experiments/decision\_speed.py}. Integer transfer numerators with denominator $2^n$ satisfy the full Gram identity at every tick through 24. Singular values and plotted norms use floating point. Passive sampling assumes no disturbance or cost of collecting spatially separated readings. Gaussian noise with repeated independent samples requires a statistical rule, as in the companion learning experiment.
+
+\begin{thebibliography}{9}
+\bibitem{walk} J. R. Landers, \emph{Can Tensor Geometry Determine the Speed of Light?} Companion manuscript, 2026.
+\bibitem{tails} C. Cedzich, A. Joye, A. H. Werner and R. F. Werner, \href{https://arxiv.org/abs/2408.02108}{\emph{Exponential tail estimates for quantum lattice dynamics}}, 2024.
+\end{thebibliography}
+\end{document}

@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tensor Geometry &amp; Computation — J. R. Landers</title>
   <meta name="author" content="J. R. Landers">
-  <meta name="description" content="Three manuscripts by J. R. Landers build on OpenAI’s Euclidean tensor geometry to study reversible computation, propagation limits and Maxwell waves in a lattice model.">
-  <meta name="keywords" content="tensor geometry, asymptotic spectrum of tensors, OpenAI mathematics, reversible computation, propagation bounds, Maxwell equations, speed of light, lattice walks, mathematical physics, J. R. Landers">
+  <meta name="description" content="Six manuscripts by J. R. Landers trace two paths from OpenAI’s Euclidean tensor geometry to Maxwell waves, reliable communication and progressive inference.">
+  <meta name="keywords" content="tensor geometry, asymptotic spectrum of tensors, OpenAI mathematics, reversible computation, propagation bounds, Maxwell equations, speed of light, lattice walks, mathematical physics, progressive inference, machine learning, J. R. Landers">
   <meta name="theme-color" content="#06080c">
   <meta property="og:title" content="Tensor Geometry &amp; Computation — J. R. Landers">
-  <meta property="og:description" content="How fast can information travel? Three papers and an interactive lattice experiment.">
+  <meta property="og:description" content="When can a receiver decide? Six papers, eight experiments and an interactive wavefront.">
   <meta property="og:image" content="https://jonland82.github.io/tensor-geometry-and-computation/assets/eclipse.webp">
   <meta property="og:url" content="https://jonland82.github.io/tensor-geometry-and-computation/">
   <meta property="og:type" content="website">
@@ -28,11 +28,11 @@
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
     <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a12 12 0 0 0-3.8 23.39c.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.4-1.34-1.77-1.34-1.77-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.34-5.46-5.94 0-1.31.46-2.39 1.24-3.23-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.45 11.45 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18a4.65 4.65 0 0 1 1.24 3.23c0 4.61-2.81 5.63-5.48 5.93.43.38.82 1.11.82 2.24v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .5Z"/></symbol>
   </svg>
-  <a class="skip" href="#latest">Skip to latest result</a>
+  <a class="skip" href="#manuscripts">Skip to the research series</a>
   <header class="wrap">
     <a href="#top" class="brand"><img src="assets/mark.svg" alt="" width="36" height="36">J. R. Landers</a>
     <nav aria-label="Research">
-      <a href="#latest">Latest result</a>
+      <a href="#latest">Wavefront</a>
       <a href="#manuscripts">Manuscripts</a>
       <a href="#experiments">Experiments</a>
     </nav>
@@ -42,24 +42,25 @@
     <section class="hero" aria-labelledby="title">
       <div class="cosmos" aria-hidden="true"></div>
       <div class="wrap">
-        <p class="eyebrow">Mathematical physics</p>
+        <p class="eyebrow">Mathematical physics &amp; algorithms</p>
         <h1 id="title">Tensor Geometry<br><em>&amp;</em> Computation</h1>
-        <p class="lede">How far can a single computation reach? Three manuscripts trace the path from the geometric cost of a bit to the speed of a wave.</p>
+        <p class="lede">When does a signal carry enough information to act on? Six papers trace the path from the geometric cost of a bit to a machine learning experiment on a reversible lattice.</p>
         <div class="actions">
-          <a class="button" href="manuscripts/03-computational-light/computational_light.pdf">Read the latest paper<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a href="#manuscripts">Explore the series<svg aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="button" href="#manuscripts">Explore the six papers<svg aria-hidden="true"><use href="#down"/></svg></a>
+          <a href="manuscripts/06-learned-communication/learned_communication.pdf">Read the latest draft<svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
     </section>
     <section class="wrap section feature" id="latest" aria-labelledby="latest-title">
       <div>
-        <p class="eyebrow">Latest result &nbsp; / &nbsp; Paper III</p>
+        <p class="eyebrow">Interactive wavefront &nbsp; / &nbsp; Paper III</p>
         <h2 id="latest-title">Can tensor geometry determine the speed of light?</h2>
         <p>Send a smooth pulse through a reversible lattice. Then disturb one register and look for the faintest trace of that change. The trace travels farther than the wave.</p>
         <p>How fast can a lasting fraction of the disturbance travel? A calculation using the full lattice spectrum gives exactly the same speed as the smooth wave.</p>
         <div class="formula">\[v_{\rm wave}=v_{\rm transport}=\frac{a}{2\tau}\]</div>
         <p class="note">Here \(a\) is the length of one link and \(\tau\) is the time for one cycle. The speed is half a lattice spacing per cycle.</p>
-        <a class="textlink" href="manuscripts/03-computational-light/computational_light.pdf">Read the derivation <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <div class="actions"><a class="textlink" href="manuscripts/03-computational-light/computational_light.pdf">Read the derivation <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="textlink" href="experiments/data/maxwell_walk.json">Wave data <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
       </div>
       <figure>
         <div class="fighead"><span>Point response</span><span>z = 0</span></div>
@@ -101,9 +102,25 @@
     </aside>
     <section class="wrap section" id="manuscripts" aria-labelledby="series-title">
       <p class="eyebrow">The research series</p>
-      <h2 id="series-title">Three manuscripts</h2>
-      <p class="origin">The starting point is <a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf">OpenAI’s theorem on Euclidean tensor prices</a>. A bit shared by two sites costs exactly the distance between them. These papers ask what that price tells us about communication, time and waves.</p>
-      <article class="paper">
+      <h2 id="series-title">How the six papers fit together</h2>
+      <p class="origin"><a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf">OpenAI’s Euclidean tensor price theorem</a> assigns a one-bit wire a price equal to the distance between its endpoints. Papers I and II use the theorem directly. The research then follows two paths.</p>
+      <div class="paths" role="group" aria-label="Reading paths through the six papers">
+        <div>
+          <h3>Foundation</h3>
+          <p><a href="#paper-1">I · Conservation</a> → <a href="#paper-2">II · Speed limits</a></p>
+        </div>
+        <div>
+          <h3>Wave model</h3>
+          <p><a href="#paper-3">III · Maxwell waves</a> → <a href="#paper-4">IV · Reliable decisions</a> → <a href="#paper-6">VI · Learned signals</a>
+          <span>Paper III adds a reversible lattice rule to the links in II. Papers IV and VI ask when a noisy receiver can use the resulting signal.</span></p>
+        </div>
+        <div>
+          <h3>Algorithm</h3>
+          <p><a href="#paper-1">I · Deadlines</a> → <a href="#paper-5">V · Progressive inference</a>
+          <span>Paper V returns to the deadline question in the extended first paper. Its algorithm works independently of the lattice and the general tensor price theorem.</span></p>
+        </div>
+      </div>
+      <article class="paper" id="paper-1">
         <span class="roman">I</span>
         <div><h3><a href="manuscripts/01-geometric-conservation/geometric_conservation.pdf">What Does a Reversible Computation Conserve?</a></h3>
         <p>Reversible operations within fixed sites preserve geometric price. The extended paper shows why copying a string can take longer than reporting its parity, even across the same distance.</p></div>
@@ -112,26 +129,47 @@
           <a href="manuscripts/01-geometric-conservation/geometric_conservation_extended.pdf">Extended PDF <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </article>
-      <article class="paper">
+      <article class="paper" id="paper-2">
         <span class="roman">II</span>
         <div><h3><a href="manuscripts/02-computational-speed-limit/computational_speed_limit.pdf">Can Computational Constraints Give Rise to a Universal Speed Limit?</a></h3>
         <p>Local records expose how far a gate reaches. A price budget limits that reach and a clock turns it into a speed. The paper asks when observers in motion would agree on the limit.</p></div>
         <div class="links"><a href="manuscripts/02-computational-speed-limit/computational_speed_limit.pdf">Paper <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
       </article>
-      <article class="paper">
+      <article class="paper" id="paper-3">
         <span class="roman">III</span>
         <div><h3><a href="manuscripts/03-computational-light/computational_light.pdf">Can Tensor Geometry Determine the Speed of Light?</a></h3>
         <p>A twelve-channel lattice walk recovers Maxwell waves in the continuum limit. Its exact spectrum explains how a faint response can outrun the transport of a persistent fraction of the pulse.</p></div>
         <div class="links"><a href="manuscripts/03-computational-light/computational_light.pdf">Paper <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <a href="https://github.com/jonland82/tensor-geometry-and-computation/tree/master/manuscripts/03-computational-light">Discussion <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
       </article>
+      <article class="paper" id="paper-4">
+        <span class="roman">IV</span>
+        <div><h3><a href="manuscripts/04-decision-speed/decision_speed.pdf">The Speed of a Decision</a></h3>
+        <p>How much energy makes an early trace usable? In the lattice model, reliably reading a bit at any fixed speed above the Maxwell wave speed requires exponentially growing launch energy as distance increases.</p></div>
+        <div class="links"><a href="manuscripts/04-decision-speed/decision_speed.pdf">Draft PDF <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="manuscripts/04-decision-speed/decision_speed.tex">LaTeX <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </article>
+      <article class="paper" id="paper-5">
+        <span class="roman">V</span>
+        <div><h3><a href="manuscripts/05-progressive-inference/progressive_inference.pdf">How Many Bits Before a Model Can Decide?</a></h3>
+        <p>A receiver stops reading once every remaining score gives the same prediction. On a digit task, an optimized tree cut the average wait from 1.845 bits to 1.605, while allowing up to eight bits instead of six.</p></div>
+        <div class="links"><a href="manuscripts/05-progressive-inference/progressive_inference.pdf">Draft PDF <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="manuscripts/05-progressive-inference/progressive_inference.tex">LaTeX <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </article>
+      <article class="paper" id="paper-6">
+        <span class="roman">VI</span>
+        <div><h3><a href="manuscripts/06-learned-communication/learned_communication.pdf">Learning to Communicate Through a Reversible Medium</a></h3>
+        <p>At tick 14, a noisy receiver at (6, 6, 0) classified MNIST digits with 43.57% accuracy using random orthogonal signals. Optimizing ten signals raised accuracy to 74.84%. Jointly training the neural encoder reached 74.44%.</p></div>
+        <div class="links"><a href="manuscripts/06-learned-communication/learned_communication.pdf">Draft PDF <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="manuscripts/06-learned-communication/learned_communication.tex">LaTeX <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </article>
     </section>
     <section class="wrap section experiments" id="experiments" aria-labelledby="experiment-title">
       <div><p class="eyebrow">Reproducible research</p>
-      <h2 id="experiment-title">Five experiments</h2></div>
-      <div><p>Explore the gate census, optimal network schedules, approximation error, propagation geometry and the Maxwell walk. The final experiment checks the full spectrum at 1,027 momenta and tests the long-wavelength limit in 100 directions.</p>
+      <h2 id="experiment-title">Eight experiments</h2></div>
+      <div><p>Start with the gate census, network schedules, approximation error, propagation geometry and Maxwell walk. Then test reliable readout, compare decision trees and send handwritten digit predictions through the walk.</p>
       <div class="actions"><a class="button" href="https://github.com/jonland82/tensor-geometry-and-computation/tree/master/experiments">Browse experiments <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      <a href="experiments/data/maxwell_walk.json">View data <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
+      <a href="experiments/plots/13_learned_walk.png">MNIST results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
     </section>
   </main>
   <footer class="wrap"><a href="#top" class="brand"><img src="assets/mark.svg" width="32" height="32" alt="">J. R. Landers</a>

@@ -1,0 +1,130 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Learning to Communicate Through a Reversible Medium},pdfauthor={J. R. Landers}}
+\graphicspath{{experiments/plots/}{../../experiments/plots/}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Learning to Communicate\\Through a Reversible Medium\par}
+\vspace{7pt}
+{\large What does joint training add to a ten-vector signal code?\par}
+\vspace{6pt}
+J. R. Landers\quad $\cdot$\quad Research draft\quad $\cdot$\quad December 13, 2026
+\end{center}
+
+\begin{abstract}
+A digit classifier launches one unit-energy impulse into a twelve-channel reversible walk with a Maxwell continuum limit. A remote site must infer the digit from noisy arrivals. At displacement $(6,6,0)$ and tick 14, optimizing ten launch vectors improves MNIST accuracy from 43.57\% for random orthogonal vectors to 74.84\%. Jointly fine-tuning a neural encoder with the channel gives 74.44\%. The same fixed code works at two other distances. With repeated passive observations, a likelihood-ratio rule controls the probability of ever decoding the wrong transmitted symbol. At the central distance it recovers every transmitted symbol by tick 16 across five runs, while source classification errors remain. This experiment studies a known linear simulator and a sender able to classify locally.
+\end{abstract}
+
+\section{Why send a learned representation?}
+Task-oriented communication optimizes what a receiver can infer from a constrained channel \cite{task}. Here the channel is a deterministic lattice response followed by measurement noise. Its first arrival is weak and low rank. Later arrivals need not improve monotonically. We ask whether the image network needs to adapt to these arrivals, or whether it suffices to change the signals used for its ten predicted classes.
+
+One image is available in full at the sender. It may perform all of the classification computation. This is an intentionally favorable setting for a small codebook. In particular, the receiver has no extra features that could change which image details matter. A split classifier with a private threshold \cite{prefix} poses a different problem.
+
+\section{From the lattice to a trainable channel}
+Let $H_t(r)$ map a point launch in $\R^{12}$ to the twelve coordinates observed at $(r,r,0)$ after $t$ ticks. In the minimal transverse walk \cite{walk}, the local reflection is $C=2WW^\top-I$, with
+\[
+ (W(P,Q))_d=\tfrac12[(I-dd^\top)P-d\times Q],\qquad d=\pm e_i.
+\]
+Store two transverse coordinates per direction. Starting with $G_0(0)=I$ and zero elsewhere, update each pair of rows by
+\[
+ [G_{t+1}(x)]_d=[C G_t(x-d)]_d,\qquad H_t(r)=G_t((r,r,0)).
+\]
+We propagate integer numerators with common denominator $2^t$ and check $\sum_xG_t(x)^\top G_t(x)=I$ through tick 22. The computed blocks are fixed during training. Backpropagation through one block multiplies by its transpose. Precomputation avoids simulating the lattice for every image.
+
+At the first possible tick $2r$, four singular values are $2^{1-2r}$ and the other eight vanish \cite{decision}. In contrast the continuum wave time is $2\sqrt2\,r$. The distinction matters for classification. For two unit vectors $c_i,c_j$, the receiver observes
+\[
+ y=\sqrt E\,H_t(r)c_i+\sigma z,\qquad z\sim N(0,I_{12}).
+\]
+The pairwise equal-prior error of a nearest-template receiver is
+\[
+ \Phi\left(-\frac{\sqrt E\,\norm{H_t(r)(c_i-c_j)}}{2\sigma}\right),
+\]
+where $\Phi$ is the standard normal distribution function. This follows by projecting onto the difference of the two means, with random ties for identical means. At first arrival the error is at least $\Phi(-\sqrt E\,2^{1-2r}/\sigma)$, even for a code optimized for that pair. For $r=6,E=1,\sigma=0.002$ this is about $0.404$. It is a binary bound, not a ten-class error formula. Orthogonality at launch alone says little about pairwise separation after projection.
+
+\section{Four encoders and one receiver}
+We use the standard 60,000 training and 10,000 test images of MNIST \cite{mnist}, flattening and dividing by 255. The source network is a fully connected $784\to128\to10$ model with a ReLU hidden layer. Train by cross-entropy with Adam, learning rate 0.003, for six epochs. Its mean accuracy is 97.59\%. Let $k$ be its predicted digit. With $B=\sqrt E\,H_t(r)/\sigma$, the receiver chooses the largest score
+\[
+ \ell_j=(y/\sigma)^\top Bc_j-\tfrac12\norm{Bc_j}^2.
+\]
+For each of the first three encoders the launched unit direction is $c_k$ and the scores are log likelihoods up to a shared term.
+\begin{enumerate}
+\item \textbf{Random orthogonal.} Take ten orthonormal columns from a Gaussian matrix by QR decomposition.
+\item \textbf{Singular vectors.} Stack the four training channels vertically and take the first ten right singular vectors in order. This ranks directions by aggregate received energy. Some digits can receive much weaker directions than others. Degenerate singular spaces make this baseline implementation dependent.
+\item \textbf{Optimized code.} Starting from the random code, optimize ten vectors by differentiating cross-entropy through the channel, renormalizing the rows of the parameter matrix on every forward pass. Use 600 Adam updates at 0.025 with batches of 256 independent uniform class indices and fresh Gaussian noise. This training uses no images.
+\item \textbf{Joint encoder.} Initialize from the source network and optimized code. If $p_j$ are the network softmax probabilities, send $\sum_j p_j c_j$ normalized to unit length. Fine-tune both network and code for three epochs with Adam rates 0.0005 and 0.002 respectively, using the true digit as target. The receiver still compares the ten templates. For a mixture the scores are a decoding heuristic.
+\end{enumerate}
+All image epochs shuffle batches of 256 with a possibly shorter last batch. Channel training cycles equally over ticks $12,14,16,18$ at $r=6$, $E=1$, $\sigma=0.002$. The loss averages noisy cross-entropy over these observation times. It does not optimize a stopping time directly. No receiver retraining is performed at other sites, but the decoder knows the correct transfer matrix, power and noise level. No learned parameters are required at the receiver beyond the code.
+
+\section{A single observation}
+\begin{center}
+\includegraphics[width=\linewidth]{13_learned_walk.png}
+\end{center}
+\noindent
+Each curve averages five CPU training seeds (0 through 4). At each site and tick we use one independent Gaussian vector per test image per seed, shared across methods and rescaled conditions. Each point decodes from that tick alone. The table reports accuracy percentages with sample standard deviations across training and noise seeds at $r=6$.
+
+\begin{center}
+\begin{tabular}{rcccc}
+\hline
+Tick & Random & Singular vectors & Optimized code & Joint encoder\\
+\hline
+12 & $12.14\pm0.25$ & $13.08\pm0.32$ & $13.60\pm0.45$ & $13.60\pm0.52$\\
+14 & $43.57\pm1.77$ & $43.30\pm0.35$ & $74.84\pm0.38$ & $74.44\pm0.32$\\
+16 & $95.60\pm0.59$ & $59.38\pm0.34$ & $97.59\pm0.14$ & $97.57\pm0.10$\\
+18 & $85.22\pm1.16$ & $84.24\pm0.36$ & $93.63\pm0.22$ & $93.31\pm0.20$\\
+\hline
+\end{tabular}
+\end{center}
+
+At tick 14 the joint model trails the optimized table by 0.18 to 0.62 percentage points across the five paired runs. The large gain is in optimizing the signals. The joint experiment has a particular mixture parameterization, duration and receiver. It does not establish an upper bound on neural methods. The same test images recur, so the seed variation describes this training and simulation protocol.
+
+At $r=4$ the optimized code reaches 92.77\% at the first tick of arrival versus 62.94\% for random vectors. At $r=8$ it reaches 77.97\% at tick 20 versus 45.62\%. All sites lie on one face diagonal. This checks distance transfer without testing rotation or uncertain channel estimation.
+
+\paragraph{Energy and noise.}
+At $r=6$ and tick 14, reducing energy to $1/4$ lowers optimized accuracy to 39.17\%. Keeping unit energy and halving the noise standard deviation raises it to 97.07\%. These are two changes of the same parameter $\sqrt E/\sigma$. For a 90\% mean accuracy target, the optimized code first crosses at sampled tick 16 for both baseline and quarter energy, and at tick 14 with the quieter receiver. At baseline even random coding crosses 90\% at tick 16. A gain in accuracy need not save a whole observation period.
+
+\section{When can the receiver stop?}
+Repeated readings need a rule that accounts for looking more than once. Assume passive observation with fresh independent Gaussian noise at each sampled tick and one fixed transmitted codeword. Accumulate the scores $S_j(m)=\sum_{i=1}^m\ell_{j,i}$ over the first $m$ readings. Stop at the first time the best score exceeds the runner-up by at least $\log(9/\delta)$. If time runs out, abstain.
+
+\begin{proposition}
+For any of the three hard encoders and each transmitted symbol, the probability of ever stopping on an incorrect symbol is at most $\delta$.
+\end{proposition}
+\begin{proof}
+Given transmitted symbol $k$, for any $j\ne k$, $\exp(S_j-S_k)$ is a likelihood ratio of the history under $j$ versus $k$. It is a nonnegative mean-one martingale under $k$, since the next likelihood ratio integrates to one. Stop it at the first crossing of $9/\delta$ or a finite horizon, whichever occurs first. Its expectation is one by iterated conditioning, so the crossing probability is at most $\delta/9$. Take increasing horizons and sum over nine competitors. A wrong stop entails such a crossing.
+\end{proof}
+
+We use $\delta=0.01$ and observe the four plotted even ticks per site. The table gives cumulative percentages stopped at $r=6$, followed by the number of wrong transmitted symbols at the horizon across 50,000 image-run pairs.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\hline
+Method & 12 & 14 & 16 & 18 & Wrong symbols\\
+\hline
+Random & 0 & 0.018 & 74.720 & 95.850 & 3\\
+Singular vectors & 0 & 0.488 & 41.622 & 67.922 & 3\\
+Optimized code & 0 & 1.374 & 100 & 100 & 0\\
+\hline
+\end{tabular}
+\end{center}
+
+The optimized code recovers all transmitted symbols by tick 16 in these runs. It still gives 1,205 wrong digit labels because the source classifier made those errors. The proposition controls the unconditional probability of a wrong stop given the transmitted symbol. It gives neither a bound conditional on stopping early nor a guarantee on the true image label. The joint mixture violates the assumed transmitted means, so we omit it from this test. At $r=8$ the optimized code stops on 49,752 of 50,000 trials by tick 22 with one wrong symbol. Finite examples ahead of the continuum arrival are consistent with the asymptotic bounds of \cite{decision}.
+
+\paragraph{Scope and reproducibility.}
+Run \texttt{python experiments/learned\_walk.py}. The script verifies the dataset checksum, trains from scratch and records all seed-level results. A noiseless shared clock, known channel and no readout back-action are assumptions. Only launch energy is counted. We have no hardware timing measurements or evidence that the walk outperforms other media. The main engineering recommendation within this model is to optimize a small code before changing the image network.
+
+\begin{thebibliography}{9}
+\bibitem{task} J. Shao, Y. Mao and J. Zhang, \href{https://arxiv.org/abs/2102.04170}{\emph{Learning Task-Oriented Communication for Edge Inference: An Information Bottleneck Approach}}, 2021.
+\bibitem{mnist} Y. LeCun and C. Cortes, \href{https://keras.io/2/api/datasets/mnist/}{\emph{MNIST handwritten digits}, Keras distribution}.
+\bibitem{walk} J. R. Landers, \emph{Can Tensor Geometry Determine the Speed of Light?} Companion manuscript, 2026.
+\bibitem{decision} J. R. Landers, \emph{The Speed of a Decision}. Companion draft, 2026.
+\bibitem{prefix} J. R. Landers, \emph{How Many Bits Before a Model Can Decide?} Companion draft, 2026.
+\end{thebibliography}
+\end{document}

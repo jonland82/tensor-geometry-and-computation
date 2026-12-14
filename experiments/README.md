@@ -1,6 +1,6 @@
 # Computational experiments
 
-Five reproducible experiments accompany the [manuscripts](../manuscripts/). They test finite examples, tightness, robustness and a proposed model of field dynamics. The manuscripts give the proofs and physical assumptions.
+Eight reproducible experiments accompany the [manuscripts](../manuscripts/). The [decision experiments](#decision-experiments) extend the first five with reliable readout, progressive comparison and learned signals.
 
 - **The price measures a useful computational resource.** For all 256 two-bit gates, it predicts the minimum communication cost after rounding up to whole bits. This gives it operational meaning beyond a formally conserved quantity, within the small model tested.
 - **Price alone does not explain actual runtimes.** Networks add pipeline delays that separate distance and capacity bounds miss. A fuller account needs architecture and scheduling as well as geometric price.
@@ -9,7 +9,7 @@ Five reproducible experiments accompany the [manuscripts](../manuscripts/). They
 
 - **A reversible walk can have two different propagation speeds.** In our twelve-channel model, a persistent fraction of the squared amplitude travels at most half a lattice spacing per tick in the long-time limit. Exponentially small responses can reach farther.
 
-## Run
+## Run experiments 1–5
 
 From the repository root:
 
@@ -211,3 +211,44 @@ The [paper's README](../manuscripts/03-computational-light/README.md) explains h
 - The wave and group speeds in the minimal walk agree at long wavelengths. The fastest exact point response along a face diagonal travels at $1/\sqrt 2$ spacings per tick.
 
 No experiment evaluates an unspecified general multisite $H_p$. Two-site prices use exact ranks. The other experiments use explicit networks or lattice dynamics. Establishing observer independence and identifying the field with vacuum light would require further physical input.
+
+## Decision experiments
+
+### A one-symbol demo
+
+Run `python experiments/read_digit.py 7` from the repository root. This needs only NumPy and [the saved code and transfer matrices](data/signal_code.json). Try `--r 8` for a longer path, `--sigma 0.004` for more noise or `--seed 17` for a different realization. The sender knows the symbol. The receiver reads a single launch at up to four successive even ticks and waits for a log likelihood lead of at least log(900). Under the specified independent Gaussian model the probability of ever accepting a wrong transmitted symbol is at most 1%. The receiver can abstain.
+
+### Reproduce the studies
+
+Run these separately from the original five to keep the PyTorch dependency and dataset download optional.
+
+```powershell
+python -m pip install -r experiments/requirements-decisions.txt
+python experiments/decision_speed.py
+python experiments/progressive.py
+python experiments/learned_walk.py
+```
+
+The checked results use CPU PyTorch 2.10.0 and scikit-learn 1.6.1. The last script downloads the Keras MNIST archive on first use to `~/scikit_learn_data/mnist.npz`, verifies SHA-256 and trains five seeds. Training and singular vectors can vary with numerical libraries. No MNIST images are stored in the repository.
+
+**6. [Decision speed](decision_speed.py)** propagates all twelve input columns with integer numerators through tick 24 and verifies the Gram identity. For a fixed unit launch and a receiver at (6, 6, 0), the first possible response is at tick 12 and the first reliable binary decision with noise radius 0.001 is at tick 14. [Results](data/decision_speed.json) and [figure](plots/11_decision_speed.png).
+
+**7. [Progressive inference](progressive.py)** learns interval trees from score and threshold pairs. On ten splits of scikit-learn digits the optimized tree uses 1.605 observed bits on average versus 1.845 for binary order. The learned depth cap is eight versus six for binary. Each saved split triple gives the inclusive lower endpoint, upper endpoint and last score of the left child. [Trees and histograms](data/progressive.json) and [figure](plots/12_progressive.png).
+
+**8. [Learned communication](learned_walk.py)** compares four unit-energy encoders on the same Gaussian draws. At (6, 6, 0), tick 14 and noise standard deviation 0.002, mean MNIST accuracy reaches 74.84% with optimized codewords and 74.44% with joint training. The separate sequential test applies only to the first three encoders. Stopped and wrong counts accumulate across ticks within each seed and site. [Results](data/learned_walk.json) and [figure](plots/13_learned_walk.png).
+
+### Rebuild the three PDFs
+
+Run from the repository root after generating the plots. The second pass resolves citations.
+
+```powershell
+foreach ($source in Get-ChildItem manuscripts/0[456]*/*.tex) {
+    Push-Location $source.DirectoryName
+    try {
+        foreach ($pass in 1,2) {
+            pdflatex -halt-on-error -interaction=nonstopmode $source.Name
+            if ($LASTEXITCODE) { throw "PDF build failed for $source" }
+        }
+    } finally { Pop-Location }
+}
+```

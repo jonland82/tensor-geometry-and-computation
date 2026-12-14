@@ -1,0 +1,129 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How Many Bits Before a Model Can Decide?},pdfauthor={J. R. Landers}}
+\graphicspath{{experiments/plots/}{../../experiments/plots/}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries How Many Bits Before a Model Can Decide?\par}
+\vspace{7pt}
+{\large Optimal progressive comparisons with a private receiver threshold\par}
+\vspace{6pt}
+J. R. Landers\quad $\cdot$\quad Research draft\quad $\cdot$\quad December 13, 2026
+\end{center}
+
+\begin{abstract}
+A sender streams a score. A receiver with a private threshold stops as soon as every score sharing the prefix gives the same answer. For an arbitrary joint calibration law we minimize expected decision length in the class of depth-limited interval trees in $O(DM^3)$ time for $M$ scores and $D$ bits. Under independent uniform inputs, midpoint splitting is optimal among all binary trees simultaneously at every deadline. With a different law the interval restriction can cost the full factor $\log_2 M$ at minimum depth. In a split digit classifier the optimized tree takes 1.605 held-out bits on average versus 1.845 for binary order and 1.610 for greedy splitting. All three reproduce the quantized classifier exactly.
+\end{abstract}
+
+\section{The receiver can finish before the sender}
+Let $X\in\{0,\ldots,M-1\}$ be a remote score and $T\in\{0,\ldots,M\}$ a local threshold. The required output is $\mathbf1[X\ge T]$. For example, a linear model on two feature blocks has score $a+b$ and requires comparing $a$ with $-b$. A single one-way encoder knows $X$ alone. It emits one bit per step along a fixed binary tree of height at most $D$. Timing carries no extra information. A decoder knows $T$ and the prefix. It must be correct on the full Cartesian domain, even for pairs assigned zero probability by a calibration law $p$.
+
+An encoder leaf has to specify a single score: any two scores $x<x'$ disagree at $t=x'$. But a decoder can finish sooner. In a prefix cell $A$ of possible scores, its answer is certain for $t\le\min A$ or $t>\max A$. In all other cases the endpoints give different answers. Thus accuracy here means agreement with a fixed comparison. Errors of the underlying model and score quantization are separate.
+
+Distributed classification with quantized features is studied in \cite{hanna}. Structured scalar quantization, including multiresolution codes, has an established dynamic programming literature \cite{quant}. Our objective charges a prefix only while the receiver's particular comparison remains unresolved. We count bits observed until certainty. Without a stop signal the sender may transmit the whole path. A feedback system must separately budget return messages, delay and bits in flight.
+
+\section{Which prefixes cost time?}
+Define the unresolved mass and first decision depth by
+\[
+ U(A)=\sum_{x\in A}\sum_{\min A<t\le\max A}p(x,t),\qquad
+ L=\min\{d:\text{prefix and }T\text{ determine the answer}\}.
+\]
+For a partition $\mathcal P_d$ at depth $d$, keep shorter leaves as singleton cells. Then
+\[
+ \Pr(L>d)=\sum_{A\in\mathcal P_d}U(A),\qquad
+ \E L=\sum_{\text{internal nodes }A}U(A).
+\]
+Indeed the unresolved events are disjoint at each depth, and each unresolved visit costs exactly one bit. An ambiguous descendant implies all its ancestors were ambiguous. More generally, for nondecreasing arrival times $s_0=0,s_1,\ldots,s_D$, weighting each depth $d$ by $s_{d+1}-s_d$ gives $\E s_L$. This includes unequal deterministic bit times. For example each bit could use a separate scheduled impulse with the reliable arrival delay computed in \cite{decision}, provided earlier pulses are isolated or removed. A noisy superposition would require a new observation model.
+
+\paragraph{A rank check.}
+Record the sender input and group the receiver's threshold and output together. The matrix $J_{x,(t,y)}=\mathbf1[y=\mathbf1[x\ge t]]$ contains the unit lower triangular comparison matrix in its $y=1$, $0\le t<M$ columns. Its rank is $M$. Each complete message contributes a rank-one outer product of its row indicator and its decoder response, so $2^D\ge M$. This is the recorded-rank obstruction of \cite{records} in a one-way setting. It controls worst-case depth even when a typical receiver stops much sooner.
+
+\begin{theorem}[Optimal interval tree]
+Suppose $2^D\ge M$. With $d$ bits left, let $F(i,j,d)$ be the minimum remaining contribution on the inclusive interval $[i,j]$, in original probability units. Set singleton costs to zero and infeasible costs ($j-i+1>2^d$) to infinity. For a feasible nonsingleton and $h=2^{d-1}$,
+\[
+ F(i,j,d)=U([i,j])+
+ \min_{\max(i,j-h)\le k\le\min(j-1,i+h-1)}
+ \{F(i,k,d-1)+F(k+1,j,d-1)\}.
+\]
+The optimum is $F(0,M-1,D)$ and a minimizing tree takes $O(DM^3)$ time and $O(DM^2)$ space.
+\end{theorem}
+\begin{proof}
+Every interval split has exactly the indicated form. Each child must fit in $h$ leaves, explaining the endpoints. All visits already resolved at the parent cost zero in either subtree, so the two unconditional child costs add without reweighting. Induction on remaining depth proves the recurrence. A two-dimensional cumulative sum of $p$ gives $U([i,j])$ by one rectangle query. Each of $O(DM^2)$ states tests at most $M-1$ cuts. Store the minimizing cut to reconstruct the encoder.
+\end{proof}
+
+For unrestricted trees replace the intervals by subsets and minimize over all feasible bipartitions. Assigning each symbol to the left, right or outside gives $O(D3^M)$ split evaluations. Precomputing subset costs takes $O(M^2 2^M)$ time by direct summation. This is a small-instance oracle. The greedy comparator instead minimizes the sum of the two immediate child masses at each feasible interval cut.
+
+\section{When is score order optimal?}
+\begin{theorem}[Uniform deadlines]
+Let $X$ and $T$ be independent uniform variables on their domains. At any depth $d$ write $K=\min(2^d,M)$ and $M=qK+r$ with $0\le r<K$. Every encoder satisfies
+\[
+ \Pr(L>d)\ \ge\
+ \frac{(K-r)q(q-1)+r(q+1)q}{M(M+1)} .
+\]
+Recursively halving intervals with sizes differing by at most one attains equality at every depth, including against noninterval encoders.
+\end{theorem}
+\begin{proof}
+A cell of size $m$ contributes $m(\max A-\min A)/(M(M+1))$, at least $m(m-1)/(M(M+1))$. Among at most $K$ cells, splitting a nonsingleton reduces the numerator bound, and transferring a symbol from a larger cell to a smaller one reduces it when their sizes differ by at least two. The stated balanced sizes follow. Recursive halving realizes those sizes by induction, and interval spans attain all cell bounds.
+\end{proof}
+
+For $M=2^D$ the optimal mean is $(2M-2-D)/(M+1)$, obtained by summing the tails. Thus reading fewer than two bits on average is compatible with an arbitrarily large rank lower bound on worst-case depth.
+
+\begin{proposition}[Sharp loss at minimum depth]
+For $M=2^D$, $D\ge1$, the largest ratio of optimal interval to optimal unrestricted mean over laws with positive optimal mean is $D$.
+\end{proposition}
+\begin{proof}
+Every tree pays at least $U([0,M-1])$ and at most $D$ times that. Put all mass on $(x,t)=(1,1)$. All $M$ leaves are needed at depth $D$, so every interval split must halve exactly. Scores 0 and 1 stay together until the last bit. An unrestricted first cell containing 1 and excluding 0 can have exactly $M/2$ scores; its minimum is 1. This decides the comparison after one bit. Complete both subtrees by balanced splits. Mixing in arbitrarily little uniform mass approaches the same ratio with full support by continuity over finitely many trees.
+\end{proof}
+
+\paragraph{Why looking one bit ahead can fail.}
+With five scores and three bits, give equal weight to
+\[
+(0,1),\ (0,4),\ (1,1),\ (2,2),\ (3,4),\ (4,3).
+\]
+A cut after 0 or 3 immediately settles three comparisons. Either leaves four scores in one branch with two bits left, forcing a midpoint cut. Two comparisons then need a third bit. The total cost over the six pairs is $6+3+2=11$. Cutting after 1 settles only two cases immediately. Next split $\{0,1\}$ and isolate 4 from $\{2,3,4\}$. All remaining comparisons are then decided, so the total is $6+4=10$. A first cut after 2 also leaves four cases, proving optimality by exhaustion. The encoder still distinguishes 2 from 3 at its last level for inputs outside the example.
+
+\section{Split digit experiment}
+We use the 1,797 examples of the scikit-learn digits dataset, dividing pixel values by 16. The label is whether the digit is at least five. For each seed 0 through 9 use two shuffled, unstratified half splits with the same seed, first isolating 898 fitting examples and then separating 449 calibration from 450 test examples. Fit default scikit-learn 1.6.1 logistic regression. The top four image rows supply $a$, the rest and intercept supply $b$. Let $\alpha$ be the training minimum of $a$ and $\Delta$ the training range divided by 63. Define
+\[
+ X=\operatorname{clip}_{[0,63]}\operatorname{round}((a-\alpha)/\Delta),
+ \qquad T=\operatorname{clip}_{[0,64]}\lceil(-b-\alpha)/\Delta\rceil .
+\]
+The empirical calibration histogram supplies $p$. Learned trees may use eight bits, binary order uses six. Equal costs prefer a cut nearest the midpoint and then the smaller cut. At six bits every interval tree would coincide with binary order. The gain buys flexibility by allowing longer rare paths.
+
+\begin{center}
+\includegraphics[width=\linewidth]{12_progressive.png}
+
+\smallskip
+\begin{tabular}{lrrrr}
+\hline
+Tree & Calibration mean & Test mean & By bit 2 & After bit 6\\
+\hline
+Binary & 1.853 & 1.845 & 74.33\% & 0.00\%\\
+Greedy & 1.560 & 1.610 & 85.44\% & 0.16\%\\
+Optimal on calibration & 1.554 & 1.605 & 85.47\% & 0.18\%\\
+\hline
+\end{tabular}
+\end{center}
+
+The optimized tree saves 13.0\% of mean decision bits versus binary order. Its advantage over greedy is only 0.0049 bits, and at three bits greedy has slightly higher coverage. Optimizing a mean does not optimize every deadline under the empirical law. Tests overlap across splits, so these are descriptive averages. The quantized classifier achieves 89.47\% accuracy and disagrees with the floating-point model on 0.18\% of test predictions. The encoder adds zero comparison errors by construction.
+
+\paragraph{Reproduction and limits.}
+Run \texttt{python experiments/progressive.py}. The script decodes all $64\cdot65$ pairs for each fitted tree, checks the objective against explicit lengths and runs an unrestricted oracle through eight symbols. Split lists, calibration costs and test histograms are saved in JSON. Noninterval search at scale and generalization guarantees for learned trees remain open here.
+
+\begin{thebibliography}{9}
+\bibitem{hanna} O. A. Hanna, Y. H. Ezzeldin, T. Sadjadpour, C. Fragouli and S. Diggavi, \href{https://arxiv.org/abs/1911.00216}{\emph{On Distributed Quantization for Classification}}, 2019.
+\bibitem{quant} D. Muresan and M. Effros, \href{https://authors.library.caltech.edu/records/vn1nc-rtv93}{\emph{Quantization as Histogram Segmentation: Optimal Scalar Quantizer Design in Network Systems}}, 2008.
+\bibitem{records} J. R. Landers, \emph{Can Computational Constraints Give Rise to a Universal Speed Limit?} Companion manuscript, 2026.
+\bibitem{decision} J. R. Landers, \emph{The Speed of a Decision}. Companion draft, 2026.
+\end{thebibliography}
+\end{document}
