@@ -67,7 +67,9 @@ h3+p {margin-top:14px;margin-bottom:0}
 .scope {border-left:2px solid var(--gold);padding:5px 0 5px 30px;margin-block:34px 95px}
 .scope p {max-width:900px}
 .origin {max-width:720px;margin-bottom:44px;font-size:18px}
-.origin a,noscript a {text-decoration:underline;text-underline-offset:4px;color:var(--gold)}
+.lede p:first-child {color:inherit}
+.lede p+p {font-size:16px}
+.lede a,.origin a,noscript a {text-decoration:underline;text-underline-offset:4px;color:var(--gold)}
 .paths {margin-bottom:54px;border-left:2px solid var(--gold);padding-left:clamp(18px,3vw,38px)}
 .paths>div {display:grid;grid-template-columns:22% 1fr;gap:16px;align-items:baseline}
 .paths>div+div {margin-top:24px}

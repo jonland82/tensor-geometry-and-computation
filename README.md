@@ -6,9 +6,11 @@
 
 How far can one operation carry information, and when can a receiver act on it? Six manuscripts follow these questions from tensor geometry to waves, algorithms and machine learning.
 
+The first two papers use [OpenAI’s Euclidean tensor price theorem](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf) to relate communication cost to distance. That connection inspires the later papers, which ask how quickly a signal travels and how much of it a receiver needs to make a decision.
+
 ## How the six papers fit together
 
-[OpenAI’s Euclidean tensor price theorem](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf) assigns a wire of dimension $q$ between sites a distance $L$ apart a price of $L\log_2 q$. Papers 1 and 2 use this theorem directly. The later papers take two paths.
+The theorem assigns a wire of dimension $q$ between sites a distance $L$ apart a price of $L\log_2 q$. For a one-bit wire, the price equals the distance between its endpoints.
 
 ```mermaid
 flowchart TD
